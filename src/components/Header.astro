@@ -1,0 +1,136 @@
+---
+const menu = [
+  { nombre: "Inicio", href: "/" },
+  { nombre: "Equipo", href: "/#equipo" },
+  { nombre: "Competición", href: "/#competicion" },
+  { nombre: "Actualidad", href: "/#actualidad" },
+  { nombre: "Club", href: "/#club" },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <!-- Barra superior -->
+  <div class="bg-talavera-blue text-white">
+    <div class="mx-auto max-w-7xl px-5 py-2 flex items-center justify-between">
+      <span class="text-[10px] sm:text-xs uppercase tracking-widest">
+        Unión Deportiva Talavera
+      </span>
+
+      <a
+        href="https://www.facebook.com/udtalavera.lareal"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs hover:text-talavera-gold transition-colors"
+      >
+        Facebook
+      </a>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <div class="border-b-2 border-talavera-gold">
+    <nav
+      aria-label="Navegación principal"
+      class="mx-auto max-w-7xl px-5 h-20 flex items-center justify-between"
+    >
+      <!-- Identidad del club -->
+      <a href="/" class="flex items-center gap-3">
+        <img
+          src="/images/EscudoUD-Talavera.png"
+          alt="Escudo UD Talavera"
+          class="h-14 w-12 object-contain"
+        />
+
+        <div class="leading-tight">
+          <span class="block text-xs font-bold tracking-widest text-talavera-blue">
+            UNIÓN DEPORTIVA
+          </span>
+
+          <span class="block font-display text-3xl font-extrabold tracking-wide text-talavera-red">
+            TALAVERA
+          </span>
+        </div>
+      </a>
+
+      <!-- Menú escritorio -->
+      <ul class="hidden lg:flex items-center gap-8">
+        {menu.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-sm font-bold uppercase tracking-wide
+                     text-talavera-blue hover:text-talavera-red
+                     transition-colors"
+            >
+              {item.nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Botón menú móvil -->
+      <button
+        id="menu-button"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden p-2 text-talavera-blue"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden bg-white border-t border-gray-100"
+    >
+      <ul class="px-5 py-4 space-y-1">
+        {menu.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block px-4 py-3 font-bold uppercase
+                     text-talavera-blue hover:bg-talavera-light
+                     hover:text-talavera-red transition-colors"
+            >
+              {item.nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById("menu-button");
+  const menu = document.getElementById("mobile-menu");
+
+  button?.addEventListener("click", () => {
+    const isHidden = menu?.classList.toggle("hidden");
+
+    button.setAttribute("aria-expanded", String(!isHidden));
+    button.setAttribute("aria-label", isHidden ? "Abrir menú" : "Cerrar menú");
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      button?.setAttribute("aria-expanded", "false");
+      button?.setAttribute("aria-label", "Abrir menú");
+    });
+  });
+</script>

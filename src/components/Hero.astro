@@ -1,0 +1,57 @@
+---
+import Escudo3D from './Escudo3D.astro';
+import '../styles/hero.css';
+---
+
+<section class="hero" id="inicio">
+
+  <!-- Fondos de escritorio -->
+  <div class="hero-photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-diagonal"></div>
+
+  <!-- Fotografía para móviles -->
+  <div class="hero-mobile-photo">
+    <img
+      src="/images/plantilla-2026-2027.jpg"
+      alt="Plantilla de la Unión Deportiva Talavera"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-text">
+
+      <span class="hero-label">
+        NUESTROS COLORES. NUESTRA PASIÓN.
+      </span>
+
+      <h1>
+        UNIÓN<br />
+        DEPORTIVA<br />
+        <span>TALAVERA</span>
+      </h1>
+
+    </div>
+
+    <!-- Escudo 3D -->
+    <div class="hero-model">
+      <Escudo3D />
+    </div>
+
+    <div class="hero-actions">
+
+      <div class="gold-line"></div>
+
+      <p>Orgullo, pasión y sentimiento.</p>
+
+      <a href="#equipo" class="hero-button">
+        NUESTRO EQUIPO
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

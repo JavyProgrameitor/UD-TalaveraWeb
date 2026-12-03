@@ -1,0 +1,328 @@
+/* ========================================
+   HERO - ESTRUCTURA GENERAL
+======================================== */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  background: var(--color-talavera-blue);
+  isolation: isolate;
+}
+
+/* ========================================
+   FOTOGRAFÍA Y FONDOS
+======================================== */
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/plantilla-2026-2027.jpg');
+  background-size: auto 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-color: var(--color-talavera-blue);
+  z-index: -3;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 24, 39, 0.72),
+    rgba(32, 44, 69, 0.40),
+    rgba(32, 44, 69, 0.10)
+  );
+  z-index: -2;
+}
+
+.hero-diagonal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #ffffff, #e8ebf0);
+  clip-path: polygon(67% 0, 100% 0, 100% 100%, 47% 100%);
+  z-index: -1;
+}
+
+.hero-mobile-photo {
+  display: none;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+.hero-content {
+  position: relative;
+  max-width: 1440px;
+  min-height: 650px;
+  margin: auto;
+  padding: 60px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "text model"
+    "actions model";
+  align-items: center;
+}
+
+.hero-text {
+  grid-area: text;
+  align-self: end;
+  color: white;
+}
+
+.hero-label {
+  color: var(--color-talavera-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  margin-top: 20px;
+  font-size: clamp(4rem, 7vw, 8rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  color: #e24d66;
+}
+
+/* ========================================
+   ACCIONES Y BOTÓN
+======================================== */
+
+.hero-actions {
+  grid-area: actions;
+  align-self: start;
+  color: white;
+}
+
+.hero .gold-line {
+  width: 90px;
+  height: 4px;
+  background: var(--color-talavera-gold);
+  margin: 28px 0;
+}
+
+.hero-actions p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 30px;
+  background: var(--color-talavera-red);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 3px solid var(--color-talavera-gold);
+  transition: background 0.3s;
+}
+
+.hero-button:hover {
+  background: #8e172c;
+}
+
+/* ========================================
+   ESCUDO 3D
+======================================== */
+
+.hero-model {
+  grid-area: model;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-model model-viewer {
+  width: 100%;
+  height: 550px;
+}
+
+/* ========================================
+   RESPONSIVE - MÓVIL
+======================================== */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    background: linear-gradient(
+      145deg,
+      #202c45,
+      #101827
+    );
+  }
+
+  /* Ocultar fondos de escritorio */
+
+  .hero-photo,
+  .hero-overlay,
+  .hero-diagonal {
+    display: none;
+  }
+
+  /* Fotografía completa */
+
+  .hero-mobile-photo {
+    display: block;
+    width: 100%;
+    border-bottom: 3px solid var(--color-talavera-gold);
+  }
+
+  .hero-mobile-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Nueva distribución */
+
+  .hero-content {
+    min-height: auto;
+    padding: 24px 16px 30px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "model text"
+      "actions actions";
+    gap: 12px;
+  }
+
+  .hero-text {
+    align-self: center;
+    min-width: 0;
+  }
+
+  .hero-label {
+    display: block;
+    font-size: 0.55rem;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    margin-top: 12px;
+    font-size: clamp(1.7rem, 7.5vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-model model-viewer {
+    height: clamp(160px, 52vw, 270px);
+  }
+
+  .hero-actions {
+    text-align: center;
+  }
+
+  .hero .gold-line {
+    width: 65px;
+    height: 3px;
+    margin: 5px auto 16px;
+  }
+
+  .hero-actions p {
+    font-size: 0.9rem;
+  }
+
+  .hero-button {
+    margin-top: 18px;
+    padding: 12px 24px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-button {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ESCRITORIO - COMPOSICIÓN EN TRES ZONAS
+======================================== */
+
+@media (min-width: 769px) {
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-content {
+    max-width: 1800px;
+    min-height: 600px;
+    padding: 40px 4%;
+
+    grid-template-columns: 32% 36% 32%;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+      "text . model"
+      "actions . model";
+  }
+
+  /* Fotografía en la zona central */
+
+  .hero-photo {
+    inset: 0 28% 0 30%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Transiciones suaves */
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      #202c45 0%,
+      #202c45 30%,
+      rgba(32, 44, 69, 0) 37%,
+      rgba(32, 44, 69, 0) 65%,
+      #202c45 73%
+    );
+  }
+
+  /* Zona blanca del escudo */
+
+  .hero-diagonal {
+    clip-path: polygon(
+      76% 0,
+      100% 0,
+      100% 100%,
+      68% 100%
+    );
+  }
+
+  /* Titulares */
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 4.8vw, 6rem);
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  /* Escudo 3D */
+
+  .hero-model model-viewer {
+    height: 500px;
+  }
+
+}
+

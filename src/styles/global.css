@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource-variable/montserrat";
+
+/* ========================================
+   IDENTIDAD VISUAL UD TALAVERA
+======================================== */
+
+@theme {
+  /* Colores corporativos */
+  --color-talavera-red: #b51e38;
+  --color-talavera-blue: #202c45;
+  --color-talavera-gold: #c9a34e;
+  --color-talavera-white: #ffffff;
+  --color-talavera-light: #f4f4f6;
+  --color-talavera-dark: #101827;
+
+  /* Tipografías corporativas */
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Montserrat Variable", sans-serif;
+}
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-talavera-white);
+  color: var(--color-talavera-blue);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+::selection {
+  background-color: var(--color-talavera-red);
+  color: var(--color-talavera-white);
+}
