@@ -1,0 +1,485 @@
+{
+  "temporada": "2026/2027",
+  "competicion": "Liga Alma - Primera División Extremeña",
+  "grupo": 5,
+  "jornada": 10,
+  "fuente": "FEXFUTBOL",
+  "equipos": [
+    {
+      "id": 2175,
+      "posicion": 1,
+      "nombre": "U.D. TALAVERA \"A\"",
+      "puntos": 20,
+      "partidosJugados": 10,
+      "ganados": 6,
+      "empatados": 2,
+      "perdidos": 2,
+      "golesFavor": 22,
+      "golesContra": 9,
+      "diferenciaGoles": 13,
+      "casa": {
+        "jugados": 5,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 2
+      },
+      "ultimosResultados": [
+        "G",
+        "P",
+        "E",
+        "E",
+        "G"
+      ],
+      "sancion": 0,
+      "esTalavera": true
+    },
+    {
+      "id": 2463,
+      "posicion": 2,
+      "nombre": "C.P. SANVICENTEÑO \"A\"",
+      "puntos": 20,
+      "partidosJugados": 10,
+      "ganados": 6,
+      "empatados": 2,
+      "perdidos": 2,
+      "golesFavor": 23,
+      "golesContra": 11,
+      "diferenciaGoles": 12,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "ultimosResultados": [
+        "P",
+        "G",
+        "G",
+        "E",
+        "E"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2057796,
+      "posicion": 3,
+      "nombre": "C.D. BADAJOZ \"B\"",
+      "puntos": 20,
+      "partidosJugados": 10,
+      "ganados": 6,
+      "empatados": 2,
+      "perdidos": 2,
+      "golesFavor": 21,
+      "golesContra": 11,
+      "diferenciaGoles": 10,
+      "casa": {
+        "jugados": 5,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 2
+      },
+      "ultimosResultados": [
+        "E",
+        "G",
+        "P",
+        "G",
+        "G"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 3903439,
+      "posicion": 4,
+      "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\"",
+      "puntos": 18,
+      "partidosJugados": 10,
+      "ganados": 5,
+      "empatados": 3,
+      "perdidos": 2,
+      "golesFavor": 15,
+      "golesContra": 8,
+      "diferenciaGoles": 7,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 2
+      },
+      "ultimosResultados": [
+        "P",
+        "G",
+        "E",
+        "E",
+        "G"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2173,
+      "posicion": 5,
+      "nombre": "RACING C.P. VALVERDEÑO \"A\"",
+      "puntos": 17,
+      "partidosJugados": 10,
+      "ganados": 5,
+      "empatados": 2,
+      "perdidos": 3,
+      "golesFavor": 20,
+      "golesContra": 14,
+      "diferenciaGoles": 6,
+      "casa": {
+        "jugados": 5,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 3
+      },
+      "ultimosResultados": [
+        "E",
+        "E",
+        "G",
+        "G",
+        "P"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2110,
+      "posicion": 6,
+      "nombre": "C.D. VALDELACALZADA \"A\"",
+      "puntos": 16,
+      "partidosJugados": 10,
+      "ganados": 4,
+      "empatados": 4,
+      "perdidos": 2,
+      "golesFavor": 15,
+      "golesContra": 12,
+      "diferenciaGoles": 3,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 1,
+        "empatados": 3,
+        "perdidos": 1
+      },
+      "ultimosResultados": [
+        "E",
+        "E",
+        "G",
+        "P",
+        "G"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2259605,
+      "posicion": 7,
+      "nombre": "A.F. HERNANDO DE SOTO \"A\"",
+      "puntos": 14,
+      "partidosJugados": 10,
+      "ganados": 4,
+      "empatados": 2,
+      "perdidos": 4,
+      "golesFavor": 11,
+      "golesContra": 12,
+      "diferenciaGoles": -1,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 3
+      },
+      "ultimosResultados": [
+        "G",
+        "P",
+        "G",
+        "G",
+        "P"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2118900,
+      "posicion": 8,
+      "nombre": "A.D. LOBON",
+      "puntos": 13,
+      "partidosJugados": 10,
+      "ganados": 3,
+      "empatados": 4,
+      "perdidos": 3,
+      "golesFavor": 15,
+      "golesContra": 16,
+      "diferenciaGoles": -1,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 3
+      },
+      "ultimosResultados": [
+        "E",
+        "G",
+        "P",
+        "E",
+        "E"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 4721650,
+      "posicion": 9,
+      "nombre": "VALDEBOTOA C.F.",
+      "puntos": 13,
+      "partidosJugados": 10,
+      "ganados": 4,
+      "empatados": 1,
+      "perdidos": 5,
+      "golesFavor": 11,
+      "golesContra": 16,
+      "diferenciaGoles": -5,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 4
+      },
+      "ultimosResultados": [
+        "G",
+        "P",
+        "G",
+        "P",
+        "E"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2051,
+      "posicion": 10,
+      "nombre": "C.P. ALBURQUERQUE \"A\"",
+      "puntos": 11,
+      "partidosJugados": 10,
+      "ganados": 3,
+      "empatados": 2,
+      "perdidos": 5,
+      "golesFavor": 17,
+      "golesContra": 22,
+      "diferenciaGoles": -5,
+      "casa": {
+        "jugados": 5,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 1
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 4
+      },
+      "ultimosResultados": [
+        "P",
+        "G",
+        "P",
+        "E",
+        "P"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2209,
+      "posicion": 11,
+      "nombre": "C.F. SAN JORGE \"A\"",
+      "puntos": 11,
+      "partidosJugados": 10,
+      "ganados": 2,
+      "empatados": 5,
+      "perdidos": 3,
+      "golesFavor": 11,
+      "golesContra": 19,
+      "diferenciaGoles": -8,
+      "casa": {
+        "jugados": 5,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 0
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 3
+      },
+      "ultimosResultados": [
+        "E",
+        "E",
+        "P",
+        "G",
+        "E"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2432,
+      "posicion": 12,
+      "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\"",
+      "puntos": 7,
+      "partidosJugados": 10,
+      "ganados": 1,
+      "empatados": 4,
+      "perdidos": 5,
+      "golesFavor": 12,
+      "golesContra": 19,
+      "diferenciaGoles": -7,
+      "casa": {
+        "jugados": 5,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 3
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 3,
+        "perdidos": 2
+      },
+      "ultimosResultados": [
+        "E",
+        "E",
+        "P",
+        "P",
+        "P"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2999611,
+      "posicion": 13,
+      "nombre": "TRUJILLANOS CLUB DE FUTBOL",
+      "puntos": 7,
+      "partidosJugados": 10,
+      "ganados": 2,
+      "empatados": 1,
+      "perdidos": 7,
+      "golesFavor": 15,
+      "golesContra": 30,
+      "diferenciaGoles": -15,
+      "casa": {
+        "jugados": 5,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 2
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 5
+      },
+      "ultimosResultados": [
+        "E",
+        "P",
+        "G",
+        "P",
+        "G"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    },
+    {
+      "id": 2118680,
+      "posicion": 14,
+      "nombre": "A.D. OBANDINA",
+      "puntos": 4,
+      "partidosJugados": 10,
+      "ganados": 0,
+      "empatados": 4,
+      "perdidos": 6,
+      "golesFavor": 9,
+      "golesContra": 18,
+      "diferenciaGoles": -9,
+      "casa": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 3
+      },
+      "fuera": {
+        "jugados": 5,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 3
+      },
+      "ultimosResultados": [
+        "E",
+        "P",
+        "P",
+        "E",
+        "P"
+      ],
+      "sancion": 0,
+      "esTalavera": false
+    }
+  ]
+}

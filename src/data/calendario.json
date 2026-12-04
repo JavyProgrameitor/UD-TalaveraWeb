@@ -1,0 +1,2530 @@
+{
+  "temporada": "2026/2027",
+  "fuente": "FEXFUTBOL",
+  "totalJornadas": 26,
+  "totalPartidos": 182,
+  "jornadas": [
+    {
+      "jornada": 1,
+      "fechaPrevista": "2026-09-13",
+      "partidos": [
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 1,
+          "fechaPrevista": "2026-09-13",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 2,
+      "fechaPrevista": "2026-09-20",
+      "partidos": [
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 2,
+          "fechaPrevista": "2026-09-20",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        }
+      ]
+    },
+    {
+      "jornada": 3,
+      "fechaPrevista": "2026-09-27",
+      "partidos": [
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 3,
+          "fechaPrevista": "2026-09-27",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 4,
+      "fechaPrevista": "2026-10-04",
+      "partidos": [
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 4,
+          "fechaPrevista": "2026-10-04",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        }
+      ]
+    },
+    {
+      "jornada": 5,
+      "fechaPrevista": "2026-10-18",
+      "partidos": [
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 5,
+          "fechaPrevista": "2026-10-18",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 6,
+      "fechaPrevista": "2026-10-25",
+      "partidos": [
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 6,
+          "fechaPrevista": "2026-10-25",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 7,
+      "fechaPrevista": "2026-11-08",
+      "partidos": [
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 7,
+          "fechaPrevista": "2026-11-08",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 8,
+      "fechaPrevista": "2026-11-15",
+      "partidos": [
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 8,
+          "fechaPrevista": "2026-11-15",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 9,
+      "fechaPrevista": "2026-11-22",
+      "partidos": [
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 9,
+          "fechaPrevista": "2026-11-22",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 10,
+      "fechaPrevista": "2026-11-29",
+      "partidos": [
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 10,
+          "fechaPrevista": "2026-11-29",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 11,
+      "fechaPrevista": "2026-12-13",
+      "partidos": [
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 12,
+      "fechaPrevista": "2027-01-10",
+      "partidos": [
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 12,
+          "fechaPrevista": "2027-01-10",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 13,
+      "fechaPrevista": "2027-01-17",
+      "partidos": [
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 13,
+          "fechaPrevista": "2027-01-17",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 14,
+      "fechaPrevista": "2027-01-24",
+      "partidos": [
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 14,
+          "fechaPrevista": "2027-01-24",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 15,
+      "fechaPrevista": "2027-01-31",
+      "partidos": [
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 15,
+          "fechaPrevista": "2027-01-31",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 16,
+      "fechaPrevista": "2027-02-14",
+      "partidos": [
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 16,
+          "fechaPrevista": "2027-02-14",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 17,
+      "fechaPrevista": "2027-02-21",
+      "partidos": [
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 17,
+          "fechaPrevista": "2027-02-21",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": true
+        }
+      ]
+    },
+    {
+      "jornada": 18,
+      "fechaPrevista": "2027-02-28",
+      "partidos": [
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 18,
+          "fechaPrevista": "2027-02-28",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": true
+        }
+      ]
+    },
+    {
+      "jornada": 19,
+      "fechaPrevista": "2027-03-07",
+      "partidos": [
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 19,
+          "fechaPrevista": "2027-03-07",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        }
+      ]
+    },
+    {
+      "jornada": 20,
+      "fechaPrevista": "2027-03-14",
+      "partidos": [
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 20,
+          "fechaPrevista": "2027-03-14",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 21,
+      "fechaPrevista": "2027-03-21",
+      "partidos": [
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 21,
+          "fechaPrevista": "2027-03-21",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 22,
+      "fechaPrevista": "2027-04-04",
+      "partidos": [
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 22,
+          "fechaPrevista": "2027-04-04",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 23,
+      "fechaPrevista": "2027-04-11",
+      "partidos": [
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 23,
+          "fechaPrevista": "2027-04-11",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 24,
+      "fechaPrevista": "2027-04-18",
+      "partidos": [
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 24,
+          "fechaPrevista": "2027-04-18",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 25,
+      "fechaPrevista": "2027-04-25",
+      "partidos": [
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "visitante": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "visitante": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "visitante": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 25,
+          "fechaPrevista": "2027-04-25",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "visitante": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "esTalavera": false
+        }
+      ]
+    },
+    {
+      "jornada": 26,
+      "fechaPrevista": "2027-05-02",
+      "partidos": [
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 4721650,
+            "nombre": "VALDEBOTOA C.F."
+          },
+          "visitante": {
+            "id": 2110,
+            "nombre": "C.D. VALDELACALZADA \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
+          },
+          "visitante": {
+            "id": 2999611,
+            "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "visitante": {
+            "id": 2173,
+            "nombre": "RACING C.P. VALVERDEÑO \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 2463,
+            "nombre": "C.P. SANVICENTEÑO \"A\""
+          },
+          "visitante": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 2051,
+            "nombre": "C.P. ALBURQUERQUE \"A\""
+          },
+          "visitante": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 3903439,
+            "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+          },
+          "visitante": {
+            "id": 2432,
+            "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 26,
+          "fechaPrevista": "2027-05-02",
+          "local": {
+            "id": 2118680,
+            "nombre": "A.D. OBANDINA"
+          },
+          "visitante": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON"
+          },
+          "esTalavera": false
+        }
+      ]
+    }
+  ]
+}

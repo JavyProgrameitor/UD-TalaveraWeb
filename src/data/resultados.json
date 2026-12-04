@@ -1,0 +1,119 @@
+{
+  "temporada": "2026/2027",
+  "jornada": 10,
+  "fuente": "FEXFUTBOL",
+  "partidos": [
+    {
+      "id": 549744,
+      "jornada": 10,
+      "local": {
+        "id": 2999611,
+        "nombre": "TRUJILLANOS CLUB DE FUTBOL",
+        "goles": 3
+      },
+      "visitante": {
+        "id": 2118680,
+        "nombre": "A.D. OBANDINA",
+        "goles": 2
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    },
+    {
+      "id": 549745,
+      "jornada": 10,
+      "local": {
+        "id": 2110,
+        "nombre": "C.D. VALDELACALZADA \"A\"",
+        "goles": 3
+      },
+      "visitante": {
+        "id": 2173,
+        "nombre": "RACING C.P. VALVERDEÑO \"A\"",
+        "goles": 2
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    },
+    {
+      "id": 549746,
+      "jornada": 10,
+      "local": {
+        "id": 4721650,
+        "nombre": "VALDEBOTOA C.F.",
+        "goles": 1
+      },
+      "visitante": {
+        "id": 2209,
+        "nombre": "C.F. SAN JORGE \"A\"",
+        "goles": 1
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    },
+    {
+      "id": 549747,
+      "jornada": 10,
+      "local": {
+        "id": 2259605,
+        "nombre": "A.F. HERNANDO DE SOTO \"A\"",
+        "goles": 0
+      },
+      "visitante": {
+        "id": 2057796,
+        "nombre": "C.D. BADAJOZ \"B\"",
+        "goles": 3
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    },
+    {
+      "id": 549748,
+      "jornada": 10,
+      "local": {
+        "id": 2175,
+        "nombre": "U.D. TALAVERA \"A\"",
+        "goles": 2
+      },
+      "visitante": {
+        "id": 2432,
+        "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\"",
+        "goles": 1
+      },
+      "tieneResultado": true,
+      "esTalavera": true
+    },
+    {
+      "id": 549749,
+      "jornada": 10,
+      "local": {
+        "id": 2463,
+        "nombre": "C.P. SANVICENTEÑO \"A\"",
+        "goles": 2
+      },
+      "visitante": {
+        "id": 2118900,
+        "nombre": "A.D. LOBON",
+        "goles": 2
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    },
+    {
+      "id": 549750,
+      "jornada": 10,
+      "local": {
+        "id": 2051,
+        "nombre": "C.P. ALBURQUERQUE \"A\"",
+        "goles": 1
+      },
+      "visitante": {
+        "id": 3903439,
+        "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\"",
+        "goles": 2
+      },
+      "tieneResultado": true,
+      "esTalavera": false
+    }
+  ]
+}

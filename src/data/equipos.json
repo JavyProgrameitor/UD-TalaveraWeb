@@ -1,0 +1,105 @@
+{
+  "temporada": "2026/2027",
+  "fuente": "FEXFUTBOL",
+  "totalEquipos": 14,
+  "equipos": [
+    {
+      "id": 2175,
+      "nombre": "U.D. TALAVERA \"A\"",
+      "esTalavera": true,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000180617_00100_0000110459_Unknown_6.jpg",
+      "escudo": "/images/EscudoUD-Talavera.png"
+    },
+    {
+      "id": 2463,
+      "nombre": "C.P. SANVICENTEÑO \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000315_untitled.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2057796,
+      "nombre": "C.D. BADAJOZ \"B\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000012942_ESCUDO_CD_BADAJOZ_1905.jpg",
+      "escudo": null
+    },
+    {
+      "id": 3903439,
+      "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000192071_escudo.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2173,
+      "nombre": "RACING C.P. VALVERDEÑO \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000246_RACING%20VALVERDEnO.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2110,
+      "nombre": "C.D. VALDELACALZADA \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000106220_ESCUDO_ORIGINAL.png",
+      "escudo": null
+    },
+    {
+      "id": 2259605,
+      "nombre": "A.F. HERNANDO DE SOTO \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000010832_hernandodesoto.png",
+      "escudo": null
+    },
+    {
+      "id": 2118900,
+      "nombre": "A.D. LOBON",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000005667_escudoADLOBONpeque.jpg",
+      "escudo": null
+    },
+    {
+      "id": 4721650,
+      "nombre": "VALDEBOTOA C.F.",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000109390_LOGOTIPO_VALDEBOTOA_CF.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2051,
+      "nombre": "C.P. ALBURQUERQUE \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000069608_Escudo_pequeno.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2209,
+      "nombre": "C.F. SAN JORGE \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000032420_cf_san_jorge.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2432,
+      "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000168476_VR.jpg",
+      "escudo": null
+    },
+    {
+      "id": 2999611,
+      "nombre": "TRUJILLANOS CLUB DE FUTBOL",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000189699_1000262799.png",
+      "escudo": null
+    },
+    {
+      "id": 2118680,
+      "nombre": "A.D. OBANDINA",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000134005_ESC_A.D._OBANDINA.png",
+      "escudo": null
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "temporada": "2026/2027",
+  "fuente": "FEXFUTBOL",
+  "jornada": 11,
+  "partidos": [
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2209,
+        "nombre": "C.F. SAN JORGE \"A\""
+      },
+      "visitante": {
+        "id": 2259605,
+        "nombre": "A.F. HERNANDO DE SOTO \"A\""
+      },
+      "estadio": "MUNICIPAL DE SAN JORGE DE ALOR",
+      "superficie": null,
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2057796,
+        "nombre": "C.D. BADAJOZ \"B\""
+      },
+      "visitante": {
+        "id": 2175,
+        "nombre": "U.D. TALAVERA \"A\""
+      },
+      "estadio": "MUNICIPAL DE BADAJOZ VIEJO VIVERO",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": true
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2999611,
+        "nombre": "TRUJILLANOS CLUB DE FUTBOL"
+      },
+      "visitante": {
+        "id": 2110,
+        "nombre": "C.D. VALDELACALZADA \"A\""
+      },
+      "estadio": "MUNICIPAL DE TRUJILLANOS \"ANTONIO PATO\"",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2432,
+        "nombre": "A.D. VILLAR DEL REY INDUSTRIAL \"A\""
+      },
+      "visitante": {
+        "id": 2463,
+        "nombre": "C.P. SANVICENTEÑO \"A\""
+      },
+      "estadio": "MUNICIPAL DE VIILAR DEL REY LAS CRUCITAS",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2118900,
+        "nombre": "A.D. LOBON"
+      },
+      "visitante": {
+        "id": 2051,
+        "nombre": "C.P. ALBURQUERQUE \"A\""
+      },
+      "estadio": "MUNICIPAL DE LOBON SAN BLAS",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2118680,
+        "nombre": "A.D. OBANDINA"
+      },
+      "visitante": {
+        "id": 3903439,
+        "nombre": "SPORT CLUB LA GARROVILLA RAGT SEMILLAS \"A\""
+      },
+      "estadio": "MUNICIPAL CRISTIAN BARROSO (PUEBLA DE OBANDO)",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2173,
+        "nombre": "RACING C.P. VALVERDEÑO \"A\""
+      },
+      "visitante": {
+        "id": 4721650,
+        "nombre": "VALDEBOTOA C.F."
+      },
+      "estadio": "MUNICIPAL DE VALVERDE DE LEGANES SAN ROQUE",
+      "superficie": "Hierba Natural",
+      "esTalavera": false
+    }
+  ],
+  "partidoTalavera": {
+    "jornada": 11,
+    "fecha": "2026-12-13",
+    "hora": null,
+    "local": {
+      "id": 2057796,
+      "nombre": "C.D. BADAJOZ \"B\""
+    },
+    "visitante": {
+      "id": 2175,
+      "nombre": "U.D. TALAVERA \"A\""
+    },
+    "estadio": "MUNICIPAL DE BADAJOZ VIEJO VIVERO",
+    "superficie": "HIERBA ARTIFICIAL",
+    "esTalavera": true
+  }
+}
