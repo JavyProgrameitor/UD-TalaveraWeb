@@ -1,0 +1,36 @@
+
+---
+import UltimoResultado from './UltimoResultado.astro';
+import clasificacion from '../data/clasificacion.json';
+import '../styles/actualidad-deportiva.css';
+import ProximoPartido from './ProximoPartido.astro';
+import ResumenClasificacion from './ResumenClasificacion.astro';
+---
+
+<section class="actualidad-deportiva" id="competicion">
+
+  <div class="actualidad-contenedor">
+
+    <div class="actualidad-titulo">
+
+      <span>TEMPORADA {clasificacion.temporada}</span>
+
+      <h2>ACTUALIDAD DEPORTIVA</h2>
+
+      <div class="actualidad-linea"></div>
+
+    </div>
+
+    <div class="actualidad-partidos">
+
+      <UltimoResultado />
+
+      <ProximoPartido />
+
+    </div>
+
+    <ResumenClasificacion />
+
+  </div>
+
+</section>

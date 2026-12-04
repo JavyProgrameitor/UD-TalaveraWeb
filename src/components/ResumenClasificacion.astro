@@ -1,0 +1,73 @@
+
+---
+import clasificacion from '../data/clasificacion.json';
+
+const equipo = clasificacion.equipos.find(
+  e => e.esTalavera
+);
+
+const diferenciaGoles = equipo
+  ? equipo.diferenciaGoles > 0
+    ? `+${equipo.diferenciaGoles}`
+    : equipo.diferenciaGoles
+  : 0;
+
+const estadisticas = equipo ? [
+  { valor: `${equipo.posicion}º`, etiqueta: 'POSICIÓN' },
+  { valor: equipo.puntos, etiqueta: 'PUNTOS' },
+  { valor: equipo.ganados, etiqueta: 'VICTORIAS' },
+  { valor: diferenciaGoles, etiqueta: 'DIF. GOLES' },
+] : [];
+
+const estadisticasSecundarias = equipo ? [
+  { valor: equipo.partidosJugados, etiqueta: 'Jugados' },
+  { valor: equipo.empatados, etiqueta: 'Empatados' },
+  { valor: equipo.perdidos, etiqueta: 'Perdidos' },
+] : [];
+---
+
+{equipo && (
+  <article class="resumen-clasificacion">
+
+    <header class="resumen-cabecera">
+
+      <span>
+        LIGA ALMA · GRUPO {clasificacion.grupo}
+      </span>
+
+      <h3>NUESTRA TEMPORADA</h3>
+
+      <p>Jornada {clasificacion.jornada}</p>
+
+    </header>
+
+    <div class="resumen-estadisticas">
+
+      {estadisticas.map(item => (
+        <div class="resumen-dato">
+
+          <strong>{item.valor}</strong>
+
+          <span>{item.etiqueta}</span>
+
+        </div>
+      ))}
+
+    </div>
+
+    <div class="resumen-secundarias">
+
+      {estadisticasSecundarias.map(item => (
+        <div class="resumen-dato-secundario">
+
+          <strong>{item.valor}</strong>
+
+          <span>{item.etiqueta}</span>
+
+        </div>
+      ))}
+
+    </div>
+
+  </article>
+)}

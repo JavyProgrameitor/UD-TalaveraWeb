@@ -1,0 +1,171 @@
+
+---
+import resultados from '../data/resultados.json';
+import equipos from '../data/equipos.json';
+import calendario from '../data/calendario.json';
+import clasificacion from '../data/clasificacion.json';
+
+
+// Obtener el partido del Talavera
+const partido = resultados.partidos.find(
+  p => p.esTalavera && p.tieneResultado
+);
+
+// Obtener los datos de ambos equipos
+const local = equipos.equipos.find(
+  e => e.id === partido?.local.id
+);
+
+const visitante = equipos.equipos.find(
+  e => e.id === partido?.visitante.id
+);
+
+function nombreEquipo(nombre: string) {
+  return nombre
+    .replace(/\s+"A"$/, '')
+    .replace(/\s+"([B-Z])"$/, '\u00A0$1')
+    .trim();
+}
+
+// Obtener la fecha prevista de la jornada
+const jornada = calendario.jornadas.find(
+  j => j.jornada === partido?.jornada
+);
+
+const fecha = jornada
+  ? new Intl.DateTimeFormat('es-ES', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(jornada.fechaPrevista))
+  : null;
+
+// Calcular el resultado desde la perspectiva del Talavera
+const esLocal = local?.esTalavera ?? false;
+
+const golesFavor = esLocal
+  ? partido?.local.goles
+  : partido?.visitante.goles;
+
+const golesContra = esLocal
+  ? partido?.visitante.goles
+  : partido?.local.goles;
+
+let estado = '';
+let claseEstado = '';
+
+if (golesFavor != null && golesContra != null) {
+  if (golesFavor > golesContra) {
+    estado = 'VICTORIA';
+    claseEstado = 'victoria';
+  } else if (golesFavor === golesContra) {
+    estado = 'EMPATE';
+    claseEstado = 'empate';
+  } else {
+    estado = 'DERROTA';
+    claseEstado = 'derrota';
+  }
+}
+---
+
+<article class="tarjeta-partido ultimo-resultado">
+
+  <header class="partido-cabecera">
+    <h3>ÚLTIMO RESULTADO</h3>
+
+    <span>
+      JORNADA {resultados.jornada}
+    </span>
+  </header>
+
+  {partido ? (
+    <div class="partido-contenido">
+
+      <p class="partido-competicion">
+        {clasificacion.competicion}
+      </p>
+
+      <div class="partido-enfrentamiento">
+
+        <!-- Equipo local -->
+        <div class="partido-equipo">
+
+          {local?.escudo && (
+            <img
+              src={local.escudo}
+              alt={`Escudo de ${nombreEquipo(local.nombre)}`}
+              width="100"
+              height="100"
+              loading="lazy"
+            />
+          )}
+
+          <h4>{nombreEquipo(partido.local.nombre)}</h4>
+
+          <span class="partido-condicion">
+            LOCAL
+          </span>
+
+        </div>
+
+        <!-- Marcador -->
+        <div class="partido-marcador">
+
+          <div class="marcador-goles">
+            {partido.local.goles}
+            <span>-</span>
+            {partido.visitante.goles}
+          </div>
+
+          <span class="marcador-etiqueta">
+            FINALIZADO
+          </span>
+
+        </div>
+
+        <!-- Equipo visitante -->
+        <div class="partido-equipo">
+
+          {visitante?.escudo && (
+            <img
+              src={visitante.escudo}
+              alt={`Escudo de ${nombreEquipo(visitante.nombre)}`}
+              width="100"
+              height="100"
+              loading="lazy"
+            />
+          )}
+
+          <h4>{nombreEquipo(partido.visitante.nombre)}</h4>
+
+          <span class="partido-condicion">
+            VISITANTE
+          </span>
+
+        </div>
+
+      </div>
+
+      <footer class="partido-pie">
+
+        <span class:list={['partido-estado', claseEstado]}>
+          {estado}
+        </span>
+
+        {fecha && (
+          <p class="partido-fecha">
+            Jornada del {fecha}
+          </p>
+        )}
+
+      </footer>
+
+    </div>
+  ) : (
+    <div class="partido-contenido">
+      <p>No hay resultados disponibles.</p>
+    </div>
+  )}
+
+</article>

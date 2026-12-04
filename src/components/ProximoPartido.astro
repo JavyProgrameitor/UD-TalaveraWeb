@@ -1,0 +1,161 @@
+
+---
+import proximaJornada from '../data/proxima-jornada.json';
+import equipos from '../data/equipos.json';
+import clasificacion from '../data/clasificacion.json';
+
+const partido = proximaJornada.partidoTalavera;
+
+const local = equipos.equipos.find(
+  e => e.id === partido?.local.id
+);
+
+const visitante = equipos.equipos.find(
+  e => e.id === partido?.visitante.id
+);
+
+function nombreEquipo(nombre: string) {
+  return nombre
+    .replace(/\s+"A"$/, '')
+    .replace(/\s+"([B-Z])"$/, '\u00A0$1')
+    .trim();
+}
+const fecha = partido?.fecha
+  ? new Intl.DateTimeFormat('es-ES', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(partido.fecha))
+  : null;
+
+const hora = partido?.hora
+  ? `${partido.hora} h`
+  : 'Hora pendiente de confirmar';
+---
+
+<article class="tarjeta-partido proximo-partido">
+
+  <header class="partido-cabecera">
+
+    <h3>PRÓXIMO PARTIDO</h3>
+
+    <span>
+      JORNADA {proximaJornada.jornada}
+    </span>
+
+  </header>
+
+  {partido ? (
+    <div class="partido-contenido">
+
+      <p class="partido-competicion">
+        {clasificacion.competicion}
+      </p>
+
+      <div class="partido-enfrentamiento">
+
+        <!-- Equipo local -->
+        <div class="partido-equipo">
+
+          {local?.escudo && (
+            <img
+              src={local.escudo}
+              alt={`Escudo de ${nombreEquipo(local.nombre)}`}
+              width="100"
+              height="100"
+              loading="lazy"
+            />
+          )}
+
+          <h4>{nombreEquipo(partido.local.nombre)}</h4>
+
+          <span class="partido-condicion">
+            LOCAL
+          </span>
+
+        </div>
+
+        <!-- Enfrentamiento -->
+        <div class="partido-marcador">
+
+          <div class="marcador-vs">
+            VS
+          </div>
+
+          <span class="marcador-etiqueta">
+            PRÓXIMO ENCUENTRO
+          </span>
+
+        </div>
+
+        <!-- Equipo visitante -->
+        <div class="partido-equipo">
+
+          {visitante?.escudo && (
+            <img
+              src={visitante.escudo}
+              alt={`Escudo de ${nombreEquipo(visitante.nombre)}`}
+              width="100"
+              height="100"
+              loading="lazy"
+            />
+          )}
+
+          <h4>{nombreEquipo(partido.visitante.nombre)}</h4>
+
+          <span class="partido-condicion">
+            VISITANTE
+          </span>
+
+        </div>
+
+      </div>
+
+      <footer class="partido-pie">
+
+        {fecha && (
+          <p class="proximo-fecha">
+            {fecha}
+          </p>
+        )}
+
+        <p class="proximo-hora">
+          {hora}
+        </p>
+
+        {partido.estadio && (
+          <div class="proximo-estadio">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+
+            <span>{partido.estadio}</span>
+
+          </div>
+        )}
+
+      </footer>
+
+    </div>
+  ) : (
+    <div class="partido-contenido">
+      <p>No hay próximos partidos disponibles.</p>
+    </div>
+  )}
+
+</article>
