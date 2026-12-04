@@ -239,9 +239,9 @@ async function extraerResultados(jornada) {
 
     const idPartido = enlacePartido
       ? Number(
-          new URL(enlacePartido, CONFIG.baseUrl)
-            .searchParams.get('CodActa')
-        )
+        new URL(enlacePartido, CONFIG.baseUrl)
+          .searchParams.get('CodActa')
+      )
       : null;
 
     const partido = {
@@ -488,7 +488,7 @@ async function extraerEquipos(clasificacion) {
 
     escudo: e.esTalavera
       ? '/images/EscudoUD-Talavera.png'
-      : null,
+      : `/images/equipos/${e.id}.webp`,
   }));
 
   const sinEscudo = equipos.filter(e => !e.escudoOrigen);
