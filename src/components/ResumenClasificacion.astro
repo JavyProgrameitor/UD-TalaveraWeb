@@ -1,10 +1,7 @@
-
 ---
-import clasificacion from '../data/clasificacion.json';
+import clasificacion from "../data/clasificacion.json";
 
-const equipo = clasificacion.equipos.find(
-  e => e.esTalavera
-);
+const equipo = clasificacion.equipos.find((e) => e.esTalavera);
 
 const diferenciaGoles = equipo
   ? equipo.diferenciaGoles > 0
@@ -12,62 +9,102 @@ const diferenciaGoles = equipo
     : equipo.diferenciaGoles
   : 0;
 
-const estadisticas = equipo ? [
-  { valor: `${equipo.posicion}º`, etiqueta: 'POSICIÓN' },
-  { valor: equipo.puntos, etiqueta: 'PUNTOS' },
-  { valor: equipo.ganados, etiqueta: 'VICTORIAS' },
-  { valor: diferenciaGoles, etiqueta: 'DIF. GOLES' },
-] : [];
+const estadisticas = equipo
+  ? [
+      { valor: `${equipo.posicion}º`, etiqueta: "POSICIÓN" },
+      { valor: equipo.puntos, etiqueta: "PUNTOS" },
+      { valor: equipo.ganados, etiqueta: "VICTORIAS" },
+      { valor: diferenciaGoles, etiqueta: "DIF. GOLES" },
+    ]
+  : [];
 
-const estadisticasSecundarias = equipo ? [
-  { valor: equipo.partidosJugados, etiqueta: 'Jugados' },
-  { valor: equipo.empatados, etiqueta: 'Empatados' },
-  { valor: equipo.perdidos, etiqueta: 'Perdidos' },
-] : [];
+const estadisticasSecundarias = equipo
+  ? [
+      { valor: equipo.partidosJugados, etiqueta: "Jugados" },
+      { valor: equipo.empatados, etiqueta: "Empatados" },
+      { valor: equipo.perdidos, etiqueta: "Perdidos" },
+    ]
+  : [];
 ---
 
 {equipo && (
   <article class="resumen-clasificacion">
-
     <header class="resumen-cabecera">
-
-      <span>
-        LIGA ALMA · GRUPO {clasificacion.grupo}
-      </span>
+      <span>LIGA ALMA · GRUPO {clasificacion.grupo}</span>
 
       <h3>NUESTRA TEMPORADA</h3>
 
       <p>Jornada {clasificacion.jornada}</p>
-
     </header>
 
     <div class="resumen-estadisticas">
-
-      {estadisticas.map(item => (
+      {estadisticas.map((item) => (
         <div class="resumen-dato">
-
           <strong>{item.valor}</strong>
 
           <span>{item.etiqueta}</span>
-
         </div>
       ))}
-
     </div>
 
     <div class="resumen-secundarias">
-
-      {estadisticasSecundarias.map(item => (
+      {estadisticasSecundarias.map((item) => (
         <div class="resumen-dato-secundario">
-
           <strong>{item.valor}</strong>
 
           <span>{item.etiqueta}</span>
-
         </div>
       ))}
-
     </div>
 
+    <div class="mt-8 flex justify-center">
+      <a
+        href="/competicion"
+        class="inline-flex items-center justify-center gap-3
+           rounded-md border border-talavera-gold
+           px-4 py-3 sm:px-6
+           text-talavera-gold
+           text-[10px] sm:text-xs
+           font-bold uppercase tracking-wider
+           transition-colors duration-300
+           hover:bg-talavera-gold
+           hover:text-talavera-dark
+           focus-visible:outline-2
+           focus-visible:outline-offset-4
+           focus-visible:outline-talavera-gold
+           motion-reduce:transition-none"
+      >
+        <svg
+          class="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+          <path d="M7 4h10v7a5 5 0 0 1-10 0V4Z" />
+          <path d="M7 6H3v2a4 4 0 0 0 4 4" />
+          <path d="M17 6h4v2a4 4 0 0 1-4 4" />
+        </svg>
+        Ver clasificación completa
+        <svg
+          class="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
   </article>
 )}

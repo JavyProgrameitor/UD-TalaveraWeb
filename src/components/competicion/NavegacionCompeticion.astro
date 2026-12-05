@@ -1,0 +1,131 @@
+
+<nav
+  class="competicion-navegacion"
+  aria-label="Apartados de competición"
+>
+
+  <button
+    type="button"
+    class="competicion-tab activa"
+    data-panel="panel-clasificacion"
+    aria-controls="panel-clasificacion"
+    aria-pressed="true"
+  >
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 21h8" />
+      <path d="M12 17v4" />
+      <path d="M7 4h10v7a5 5 0 0 1-10 0V4Z" />
+      <path d="M7 6H3v2a4 4 0 0 0 4 4" />
+      <path d="M17 6h4v2a4 4 0 0 1-4 4" />
+    </svg>
+
+    <span>CLASIFICACIÓN</span>
+
+  </button>
+
+  <button
+    type="button"
+    class="competicion-tab"
+    data-panel="panel-calendario"
+    aria-controls="panel-calendario"
+    aria-pressed="false"
+  >
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+      <path d="M8 14h2M14 14h2M8 17h2" />
+    </svg>
+
+    <span>CALENDARIO</span>
+
+  </button>
+
+  <button
+    type="button"
+    class="competicion-tab"
+    data-panel="panel-resultados"
+    aria-controls="panel-resultados"
+    aria-pressed="false"
+  >
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M12 4v16" />
+      <path d="M6 9h3v6H6M15 9h3v6h-3" />
+    </svg>
+
+    <span>RESULTADOS</span>
+
+  </button>
+
+</nav>
+
+<script>
+
+  const botones = document.querySelectorAll<HTMLButtonElement>(
+    '.competicion-tab'
+  );
+
+  const paneles = document.querySelectorAll<HTMLElement>(
+    '.competicion-panel'
+  );
+
+  botones.forEach(boton => {
+
+    boton.addEventListener('click', () => {
+
+      const panelActivo = boton.dataset.panel;
+
+      botones.forEach(elemento => {
+
+        const activo = elemento === boton;
+
+        elemento.classList.toggle('activa', activo);
+
+        elemento.setAttribute(
+          'aria-pressed',
+          String(activo)
+        );
+
+      });
+
+      paneles.forEach(panel => {
+
+        panel.hidden = panel.id !== panelActivo;
+
+      });
+
+    });
+
+  });
+
+</script>

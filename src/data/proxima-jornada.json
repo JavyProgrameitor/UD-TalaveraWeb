@@ -8,38 +8,6 @@
       "fecha": "2026-12-13",
       "hora": null,
       "local": {
-        "id": 2209,
-        "nombre": "C.F. SAN JORGE \"A\""
-      },
-      "visitante": {
-        "id": 2259605,
-        "nombre": "A.F. HERNANDO DE SOTO \"A\""
-      },
-      "estadio": "MUNICIPAL DE SAN JORGE DE ALOR",
-      "superficie": null,
-      "esTalavera": false
-    },
-    {
-      "jornada": 11,
-      "fecha": "2026-12-13",
-      "hora": null,
-      "local": {
-        "id": 2057796,
-        "nombre": "C.D. BADAJOZ \"B\""
-      },
-      "visitante": {
-        "id": 2175,
-        "nombre": "U.D. TALAVERA \"A\""
-      },
-      "estadio": "MUNICIPAL DE BADAJOZ VIEJO VIVERO",
-      "superficie": "HIERBA ARTIFICIAL",
-      "esTalavera": true
-    },
-    {
-      "jornada": 11,
-      "fecha": "2026-12-13",
-      "hora": null,
-      "local": {
         "id": 2999611,
         "nombre": "TRUJILLANOS CLUB DE FUTBOL"
       },
@@ -104,6 +72,22 @@
       "fecha": "2026-12-13",
       "hora": null,
       "local": {
+        "id": 2057796,
+        "nombre": "C.D. BADAJOZ \"B\""
+      },
+      "visitante": {
+        "id": 2175,
+        "nombre": "U.D. TALAVERA \"A\""
+      },
+      "estadio": "CAMPO \"B\" EUSEBIO BEJARANO VILARO",
+      "superficie": "HIERBA ARTIFICIAL",
+      "esTalavera": true
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
         "id": 2173,
         "nombre": "RACING C.P. VALVERDEÑO \"A\""
       },
@@ -113,6 +97,22 @@
       },
       "estadio": "MUNICIPAL DE VALVERDE DE LEGANES SAN ROQUE",
       "superficie": "Hierba Natural",
+      "esTalavera": false
+    },
+    {
+      "jornada": 11,
+      "fecha": "2026-12-13",
+      "hora": null,
+      "local": {
+        "id": 2209,
+        "nombre": "C.F. SAN JORGE \"A\""
+      },
+      "visitante": {
+        "id": 2259605,
+        "nombre": "A.F. HERNANDO DE SOTO \"A\""
+      },
+      "estadio": "MUNICIPAL DE SAN JORGE DE ALOR",
+      "superficie": null,
       "esTalavera": false
     }
   ],
@@ -128,7 +128,7 @@
       "id": 2175,
       "nombre": "U.D. TALAVERA \"A\""
     },
-    "estadio": "MUNICIPAL DE BADAJOZ VIEJO VIVERO",
+    "estadio": "CAMPO \"B\" EUSEBIO BEJARANO VILARO",
     "superficie": "HIERBA ARTIFICIAL",
     "esTalavera": true
   }

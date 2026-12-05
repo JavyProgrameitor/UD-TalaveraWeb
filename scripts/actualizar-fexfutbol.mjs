@@ -4,6 +4,14 @@ import path from 'node:path';
 import * as cheerio from 'cheerio';
 import iconv from 'iconv-lite';
 import { fileURLToPath } from 'node:url';
+import {
+  crearSesion,
+  cerrarSesion,
+  descargarHTML,
+  urlClasificacion,
+  urlCalendario,
+  urlJornada
+} from './descargar-fexfutbol.mjs';
 
 // Directorios
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -35,22 +43,80 @@ function limpiarTexto(texto) {
 
 // Guardar JSON
 async function guardarJSON(nombreArchivo, datos) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
 
-  const ruta = path.join(DATA_DIR, nombreArchivo);
+  await fs.mkdir(DATA_DIR, {
+    recursive: true,
+  });
 
-  await fs.writeFile(
-    ruta,
-    JSON.stringify(datos, null, 2) + '\n',
-    'utf8'
+  const archivo = path.join(
+    DATA_DIR,
+    nombreArchivo
   );
 
-  console.log(`Archivo generado: ${ruta}`);
-}
+  const temporal = `${archivo}.${process.pid}.tmp`;
 
+  const contenido =
+    JSON.stringify(datos, null, 2) + '\n';
+
+  try {
+
+    // Comprobar si realmente existen cambios
+
+    const anterior = await fs.readFile(
+      archivo,
+      'utf8'
+    ).catch(error => {
+
+      if (error.code === 'ENOENT') {
+        return null;
+      }
+
+      throw error;
+
+    });
+
+    if (anterior === contenido) {
+
+      console.log(`Sin cambios: ${nombreArchivo}`);
+
+      return false;
+
+    }
+
+    // Escribir primero en un archivo temporal
+
+    await fs.writeFile(
+      temporal,
+      contenido,
+      'utf8'
+    );
+
+    // Sustituir el archivo original
+
+    await fs.rename(
+      temporal,
+      archivo
+    );
+
+    console.log(`Archivo actualizado: ${nombreArchivo}`);
+
+    return true;
+
+  } finally {
+
+    // Eliminar archivos temporales residuales
+
+    await fs.rm(temporal, {
+      force: true,
+    });
+
+  }
+
+}
 // Extraer clasificación
-async function extraerClasificacion() {
-  const $ = await cargarHTML('clasificacion-actual.html');
+async function extraerClasificacion(html = null) {
+  const $ = html ?? await cargarHTML('clasificacion-actual.html');
+
   const tabla = $('#CL_Detalle table');
 
   if (!tabla.length) {
@@ -195,14 +261,16 @@ async function extraerClasificacion() {
     }))
   );
 
-  await guardarJSON('clasificacion.json', clasificacion);
 
   return clasificacion;
 }
 
 
-async function extraerResultados(jornada) {
-  const $ = await cargarHTML('clasificacion-actual.html');
+async function extraerResultados(jornada, html = null) {
+
+  const $ = html ?? await cargarHTML(
+    'clasificacion-actual.html'
+  );
 
   const partidos = [];
 
@@ -294,14 +362,364 @@ async function extraerResultados(jornada) {
     partidos,
   };
 
-  await guardarJSON('resultados.json', datos);
-
   return datos;
 }
 
 
-async function extraerCalendario(clasificacion) {
-  const $ = await cargarHTML('calendario-talavera.html');
+async function extraerHistoricoResultados(
+  clasificacion,
+  calendario,
+  sesion,
+  htmlClasificacion
+) {
+
+  console.log('\n=== HISTÓRICO DE RESULTADOS ===\n');
+
+  const modoCompleto = process.argv.includes('--completo');
+
+  const jornadas = [];
+
+  const jornadaActual = clasificacion.jornada;
+
+  let historicoAnterior = null;
+
+  let jornadasReutilizadas = 0;
+  let jornadasDescargadas = 0;
+  let jornadasDesdeClasificacion = 0;
+
+  // 1. Recuperar el histórico almacenado
+
+  try {
+
+    const contenido = await fs.readFile(
+      path.join(DATA_DIR, 'historico-resultados.json'),
+      'utf8'
+    );
+
+    const datos = JSON.parse(contenido);
+
+    if (
+      datos.temporada === clasificacion.temporada &&
+      Array.isArray(datos.jornadas)
+    ) {
+      historicoAnterior = datos;
+    }
+
+  } catch (error) {
+
+    if (error.code !== 'ENOENT') {
+      throw error;
+    }
+
+    console.log('No existe histórico anterior.');
+
+  }
+
+  if (modoCompleto) {
+    console.log('Modo: revisión completa');
+  } else {
+    console.log('Modo: actualización incremental');
+  }
+
+  // 2. Validar los partidos de una jornada
+
+  function validarPartidos(partidos, jornadaCalendario) {
+
+    if (
+      !Array.isArray(partidos) ||
+      partidos.length !== jornadaCalendario.partidos.length
+    ) {
+      return false;
+    }
+
+    const identificadores = new Set();
+
+    for (const partido of partidos) {
+
+      if (
+        !partido?.local ||
+        !partido?.visitante ||
+        partido.jornada !== jornadaCalendario.jornada
+      ) {
+        return false;
+      }
+
+      const identificador =
+        `${partido.local.id}-${partido.visitante.id}`;
+
+      if (identificadores.has(identificador)) {
+        return false;
+      }
+
+      identificadores.add(identificador);
+
+      const coincide = jornadaCalendario.partidos.some(
+        p =>
+          p.local.id === partido.local.id &&
+          p.visitante.id === partido.visitante.id
+      );
+
+      if (!coincide) {
+        return false;
+      }
+
+      if (typeof partido.tieneResultado !== 'boolean') {
+        return false;
+      }
+
+      if (partido.tieneResultado) {
+
+        if (
+          !Number.isInteger(partido.local.goles) ||
+          !Number.isInteger(partido.visitante.goles) ||
+          partido.local.goles < 0 ||
+          partido.visitante.goles < 0
+        ) {
+          return false;
+        }
+
+      } else {
+
+        if (
+          partido.local.goles !== null ||
+          partido.visitante.goles !== null
+        ) {
+          return false;
+        }
+
+      }
+
+    }
+
+    return true;
+
+  }
+
+  // 3. Procesar todas las jornadas
+
+  for (
+    let jornada = 1;
+    jornada <= jornadaActual;
+    jornada++
+  ) {
+
+    const jornadaCalendario = calendario.jornadas.find(
+      j => j.jornada === jornada
+    );
+
+    if (!jornadaCalendario) {
+      throw new Error(
+        `Jornada ${jornada} no encontrada en calendario`
+      );
+    }
+
+    const jornadaGuardada = historicoAnterior?.jornadas.find(
+      j => j.jornada === jornada
+    );
+
+    const historicoValido =
+      jornadaGuardada &&
+      validarPartidos(
+        jornadaGuardada.partidos,
+        jornadaCalendario
+      );
+
+    const tienePendientes =
+      historicoValido &&
+      jornadaGuardada.partidos.some(
+        p => !p.tieneResultado
+      );
+
+    const esReciente = jornada >= jornadaActual - 2;
+
+    const necesitaActualizar =
+      modoCompleto ||
+      !historicoValido ||
+      tienePendientes ||
+      esReciente;
+
+    // 4. Reutilizar jornadas antiguas completas
+
+    if (!necesitaActualizar) {
+
+      console.log(
+        `Jornada ${jornada}: reutilizada del histórico`
+      );
+
+      jornadas.push({
+        jornada,
+        fechaPrevista: jornadaCalendario.fechaPrevista,
+        partidos: jornadaGuardada.partidos,
+      });
+
+      jornadasReutilizadas++;
+
+      continue;
+
+    }
+
+    // 5. Obtener el HTML necesario
+
+    let $;
+
+    if (jornada === jornadaActual) {
+
+      console.log(
+        `Jornada ${jornada}: reutilizando clasificación actual`
+      );
+
+      $ = htmlClasificacion;
+
+      jornadasDesdeClasificacion++;
+
+    } else {
+
+      console.log(
+        `Jornada ${jornada}: descargando actualización`
+      );
+
+      $ = await descargarHTML(
+        urlClasificacion(jornada),
+        sesion,
+        '#CL_Detalle table'
+      );
+
+      jornadasDescargadas++;
+
+    }
+
+    // 6. Verificar la jornada recibida
+
+    const enlace = $(
+      '#CL_Detalle a[href*="NFG_VisCalendario_Vis"]'
+    ).first().attr('href');
+
+    if (!enlace) {
+      throw new Error(
+        `No se puede identificar la jornada ${jornada}`
+      );
+    }
+
+    const jornadaRecibida = Number(
+      new URL(enlace, CONFIG.baseUrl)
+        .searchParams.get('CodJornada')
+    );
+
+    if (jornadaRecibida !== jornada) {
+      throw new Error(
+        `Jornada solicitada: ${jornada}. ` +
+        `Recibida: ${jornadaRecibida}`
+      );
+    }
+
+    // 7. Extraer y validar los resultados
+
+    const resultados = await extraerResultados(
+      jornada,
+      $
+    );
+
+    if (
+      !validarPartidos(
+        resultados.partidos,
+        jornadaCalendario
+      )
+    ) {
+      throw new Error(
+        `Resultados no válidos en jornada ${jornada}`
+      );
+    }
+
+    // Evitar perder marcadores previamente publicados
+
+    if (historicoValido) {
+
+      for (const anterior of jornadaGuardada.partidos) {
+
+        const actual = resultados.partidos.find(
+          p =>
+            p.local.id === anterior.local.id &&
+            p.visitante.id === anterior.visitante.id
+        );
+
+        if (
+          anterior.tieneResultado &&
+          !actual?.tieneResultado
+        ) {
+          throw new Error(
+            `Ha desaparecido un resultado de la jornada ${jornada}. ` +
+            'Se requiere revisión manual.'
+          );
+        }
+
+      }
+
+    }
+
+    jornadas.push({
+      jornada,
+      fechaPrevista: jornadaCalendario.fechaPrevista,
+      partidos: resultados.partidos,
+    });
+
+  }
+
+  // 8. Construir el histórico definitivo
+
+  const partidos = jornadas.flatMap(
+    j => j.partidos
+  );
+
+  const datos = {
+
+    temporada: clasificacion.temporada,
+    fuente: 'FEXFUTBOL',
+
+    ultimaJornada: jornadaActual,
+
+    totalJornadas: jornadas.length,
+    totalPartidos: partidos.length,
+
+    partidosDisputados: partidos.filter(
+      p => p.tieneResultado
+    ).length,
+
+    partidosPendientes: partidos.filter(
+      p => !p.tieneResultado
+    ).length,
+
+    jornadas,
+
+  };
+
+  console.log('\n=== RESUMEN DEL HISTÓRICO ===\n');
+
+  console.log(`Jornadas: ${datos.totalJornadas}`);
+  console.log(`Partidos: ${datos.totalPartidos}`);
+  console.log(`Disputados: ${datos.partidosDisputados}`);
+  console.log(`Pendientes: ${datos.partidosPendientes}`);
+
+  console.log('\n=== OPTIMIZACIÓN DE CONSULTAS ===\n');
+
+  console.log(
+    `Jornadas reutilizadas: ${jornadasReutilizadas}`
+  );
+
+  console.log(
+    `Jornadas descargadas: ${jornadasDescargadas}`
+  );
+
+  console.log(
+    `Jornadas desde clasificación: ${jornadasDesdeClasificacion}`
+  );
+
+  return datos;
+
+}
+
+
+async function extraerCalendario(clasificacion, html = null) {
+  const $ = html ?? await cargarHTML('calendario-talavera.html');
 
   const jornadas = [];
 
@@ -437,14 +855,11 @@ async function extraerCalendario(clasificacion) {
     jornadas,
   };
 
-  await guardarJSON('calendario.json', datos);
-
   return datos;
 }
 
-
-async function extraerEquipos(clasificacion) {
-  const $ = await cargarHTML('proxima-jornada.html');
+async function extraerEquipos(clasificacion, html = null) {
+  const $ = html ?? await cargarHTML('proxima-jornada.html');
 
   const escudos = new Map();
 
@@ -517,14 +932,15 @@ async function extraerEquipos(clasificacion) {
     equipos,
   };
 
-  await guardarJSON('equipos.json', datos);
-
   return datos;
 }
 
-async function extraerProximaJornada(clasificacion, calendario) {
-  const $ = await cargarHTML('proxima-jornada.html');
-
+async function extraerProximaJornada(
+  clasificacion,
+  calendario,
+  html = null
+) {
+  const $ = html ?? await cargarHTML('proxima-jornada.html');
   const siguienteJornada = calendario.jornadas.find(
     j => j.jornada > clasificacion.jornada
   );
@@ -677,49 +1093,177 @@ async function extraerProximaJornada(clasificacion, calendario) {
     partidoTalavera,
   };
 
-  await guardarJSON('proxima-jornada.json', datos);
 
   return datos;
 }
 
+
+
 async function main() {
+
   console.log('Extractor FEXFUTBOL - UD Talavera');
   console.log('================================');
 
-  const clasificacion = await extraerClasificacion();
+  const sesion = await crearSesion();
 
-  const resultados = await extraerResultados(
-    clasificacion.jornada
-  );
+  try {
 
-  const calendario = await extraerCalendario(
-    clasificacion
-  );
+    // 1. Descargar y extraer clasificación
 
-  const equipos = await extraerEquipos(
-    clasificacion
-  );
+    const htmlClasificacion = await descargarHTML(
+      urlClasificacion(),
+      sesion,
+      '#CL_Detalle table'
+    );
 
-  const proximaJornada = await extraerProximaJornada(
-    clasificacion,
-    calendario
-  );
+    const clasificacion = await extraerClasificacion(
+      htmlClasificacion
+    );
 
-  console.log('\n=== RESUMEN DE EXTRACCIÓN ===\n');
+    const jornadaActual = clasificacion.jornada;
 
-  console.log(`Jornada actual: ${clasificacion.jornada}`);
-  console.log(`Equipos procesados: ${clasificacion.equipos.length}`);
-  console.log(`Resultados procesados: ${resultados.partidos.length}`);
-  console.log(`Jornadas del calendario: ${calendario.totalJornadas}`);
-  console.log(`Partidos del calendario: ${calendario.totalPartidos}`);
-  console.log(`Escudos encontrados: ${equipos.totalEquipos}`);
-  console.log(`Próxima jornada: ${proximaJornada.jornada}`);
-  console.log(`Próximos partidos: ${proximaJornada.partidos.length}`);
+    if (
+      !Number.isInteger(jornadaActual) ||
+      jornadaActual < 1 ||
+      jornadaActual > 26
+    ) {
+      throw new Error('Jornada actual no válida');
+    }
 
-  console.log('\nExtracción completada correctamente.');
+    console.log(`\nJornada actual: ${jornadaActual}`);
+
+    // 2. Descargar y extraer calendario
+
+    const htmlCalendario = await descargarHTML(
+      urlCalendario(jornadaActual),
+      sesion,
+      'table.table-striped.table-hover'
+    );
+
+    const calendario = await extraerCalendario(
+      clasificacion,
+      htmlCalendario
+    );
+
+    // 3. Comprobar si existe una próxima jornada
+
+    if (jornadaActual >= calendario.totalJornadas) {
+      throw new Error(
+        'Fin de temporada: pendiente de gestionar'
+      );
+    }
+
+    // 4. Descargar próxima jornada
+
+    const htmlProximaJornada = await descargarHTML(
+      urlJornada(jornadaActual + 1),
+      sesion,
+      '.font_widgetL h4 a'
+    );
+
+    // 5. Extraer equipos y escudos
+
+    const equipos = await extraerEquipos(
+      clasificacion,
+      htmlProximaJornada
+    );
+
+    // 6. Extraer horarios y estadios
+
+    const proximaJornada = await extraerProximaJornada(
+      clasificacion,
+      calendario,
+      htmlProximaJornada
+    );
+
+    // 7. Recuperar histórico
+
+    const historico = await extraerHistoricoResultados(
+      clasificacion,
+      calendario,
+      sesion,
+      htmlClasificacion
+    );
+
+    // 8. Obtener resultados de la última jornada
+
+    const ultimaJornada = historico.jornadas.find(
+      j => j.jornada === jornadaActual
+    );
+
+    if (!ultimaJornada) {
+      throw new Error(
+        'No se encuentran los resultados de la última jornada'
+      );
+    }
+
+    const resultados = {
+      temporada: clasificacion.temporada,
+      jornada: ultimaJornada.jornada,
+      fuente: 'FEXFUTBOL',
+      partidos: ultimaJornada.partidos,
+    };
+
+    // 9. Guardar después de validar la extracción
+
+    console.log('\n=== GUARDANDO ARCHIVOS JSON ===\n');
+
+    await guardarJSON(
+      'clasificacion.json',
+      clasificacion
+    );
+
+    await guardarJSON(
+      'calendario.json',
+      calendario
+    );
+
+    await guardarJSON(
+      'equipos.json',
+      equipos
+    );
+
+    await guardarJSON(
+      'proxima-jornada.json',
+      proximaJornada
+    );
+
+    await guardarJSON(
+      'resultados.json',
+      resultados
+    );
+
+    await guardarJSON(
+      'historico-resultados.json',
+      historico
+    );
+
+    // 10. Resumen final
+
+    console.log('\n=== RESUMEN DE EXTRACCIÓN ===\n');
+
+    console.log(`Jornada actual: ${jornadaActual}`);
+    console.log(`Equipos: ${equipos.totalEquipos}`);
+    console.log(`Jornadas calendario: ${calendario.totalJornadas}`);
+    console.log(`Partidos calendario: ${calendario.totalPartidos}`);
+    console.log(`Próxima jornada: ${proximaJornada.jornada}`);
+    console.log(`Jornadas históricas: ${historico.totalJornadas}`);
+    console.log(`Partidos históricos: ${historico.totalPartidos}`);
+    console.log(`Partidos disputados: ${historico.partidosDisputados}`);
+    console.log(`Partidos pendientes: ${historico.partidosPendientes}`);
+
+    console.log('\nExtracción automática completada correctamente.');
+
+  } finally {
+
+    await cerrarSesion(sesion);
+
+  }
+
 }
 
 main().catch(error => {
   console.error('Error:', error.message);
   process.exitCode = 1;
 });
+

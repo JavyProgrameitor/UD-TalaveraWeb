@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Clasificacion from "../components/competicion/Clasificacion.astro";
+import clasificacion from "../data/clasificacion.json";
+import NavegacionCompeticion from "../components/competicion/NavegacionCompeticion.astro";
+import "../styles/competicion.css";
+import Calendario from "../components/competicion/Calendario.astro";
+import Resultados from "../components/competicion/Resultados.astro";
+---
+
+<Layout title="Competición | UD Talavera">
+  <section class="competicion-hero">
+    <div class="competicion-hero-contenido">
+      <span>TEMPORADA {clasificacion.temporada}</span>
+
+      <h1>COMPETICIÓN</h1>
+
+      <div class="competicion-linea"></div>
+
+      <p>
+        {clasificacion.competicion}· Grupo {clasificacion.grupo}
+      </p>
+    </div>
+  </section>
+
+  <section class="competicion-contenido">
+    <div class="competicion-contenedor">
+      <NavegacionCompeticion />
+
+      <!-- Clasificación -->
+
+      <div class="competicion-panel" id="panel-clasificacion">
+        <Clasificacion />
+      </div>
+
+      <!-- Calendario -->
+
+      <div class="competicion-panel" id="panel-calendario" hidden>
+        <div class="competicion-panel" id="panel-calendario" hidden>
+          <Calendario />
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="competicion-panel" id="panel-resultados" hidden>
+        <Resultados />
+      </div>
+    </div>
+  </section>
+</Layout>

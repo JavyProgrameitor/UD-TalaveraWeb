@@ -982,32 +982,6 @@
           "jornada": 11,
           "fechaPrevista": "2026-12-13",
           "local": {
-            "id": 2209,
-            "nombre": "C.F. SAN JORGE \"A\""
-          },
-          "visitante": {
-            "id": 2259605,
-            "nombre": "A.F. HERNANDO DE SOTO \"A\""
-          },
-          "esTalavera": false
-        },
-        {
-          "jornada": 11,
-          "fechaPrevista": "2026-12-13",
-          "local": {
-            "id": 2057796,
-            "nombre": "C.D. BADAJOZ \"B\""
-          },
-          "visitante": {
-            "id": 2175,
-            "nombre": "U.D. TALAVERA \"A\""
-          },
-          "esTalavera": true
-        },
-        {
-          "jornada": 11,
-          "fechaPrevista": "2026-12-13",
-          "local": {
             "id": 2999611,
             "nombre": "TRUJILLANOS CLUB DE FUTBOL"
           },
@@ -1060,12 +1034,38 @@
           "jornada": 11,
           "fechaPrevista": "2026-12-13",
           "local": {
+            "id": 2057796,
+            "nombre": "C.D. BADAJOZ \"B\""
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\""
+          },
+          "esTalavera": true
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
             "id": 2173,
             "nombre": "RACING C.P. VALVERDEÑO \"A\""
           },
           "visitante": {
             "id": 4721650,
             "nombre": "VALDEBOTOA C.F."
+          },
+          "esTalavera": false
+        },
+        {
+          "jornada": 11,
+          "fechaPrevista": "2026-12-13",
+          "local": {
+            "id": 2209,
+            "nombre": "C.F. SAN JORGE \"A\""
+          },
+          "visitante": {
+            "id": 2259605,
+            "nombre": "A.F. HERNANDO DE SOTO \"A\""
           },
           "esTalavera": false
         }

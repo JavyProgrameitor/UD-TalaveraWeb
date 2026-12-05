@@ -1,0 +1,150 @@
+
+---
+import clasificacion from '../../data/clasificacion.json';
+import equipos from '../../data/equipos.json';
+
+const escudos = new Map(
+  equipos.equipos.map(equipo => [
+    equipo.id,
+    equipo.escudo
+  ])
+);
+
+function nombreEquipo(nombre: string) {
+  return nombre
+    .replace(/\s+"A"$/, '')
+    .replace(/\s+"([B-Z])"$/, '\u00A0$1')
+    .trim();
+}
+
+function diferenciaGoles(valor: number) {
+  return valor > 0 ? `+${valor}` : valor;
+}
+---
+
+<section class="clasificacion" id="clasificacion">
+
+  <header class="clasificacion-cabecera">
+
+    <h2>CLASIFICACIÓN GENERAL</h2>
+
+    <span>JORNADA {clasificacion.jornada}</span>
+
+  </header>
+
+  <div class="clasificacion-tabla-contenedor">
+
+    <table class="clasificacion-tabla">
+
+      <caption class="sr-only">
+        {clasificacion.competicion}
+        - Grupo {clasificacion.grupo}
+        - Jornada {clasificacion.jornada}
+      </caption>
+
+      <thead>
+        <tr>
+          <th scope="col">POS</th>
+          <th scope="col" class="col-equipo">EQUIPO</th>
+          <th scope="col" title="Partidos jugados">PJ</th>
+          <th scope="col" class="col-detalle" title="Ganados">G</th>
+          <th scope="col" class="col-detalle" title="Empatados">E</th>
+          <th scope="col" class="col-detalle" title="Perdidos">P</th>
+          <th scope="col" class="col-detalle" title="Goles a favor">GF</th>
+          <th scope="col" class="col-detalle" title="Goles en contra">GC</th>
+          <th scope="col" title="Diferencia de goles">DG</th>
+          <th scope="col" class="col-puntos">PTS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {clasificacion.equipos.map(equipo => (
+
+          <tr class:list={[
+            'clasificacion-fila',
+            { 'fila-talavera': equipo.esTalavera }
+          ]}>
+
+            <td class="clasificacion-posicion">
+              {equipo.posicion}
+            </td>
+
+            <th scope="row" class="col-equipo">
+
+              <div class="clasificacion-equipo">
+
+                {escudos.get(equipo.id) && (
+                  <img
+                    src={escudos.get(equipo.id)}
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                  />
+                )}
+
+                <span>
+                  {nombreEquipo(equipo.nombre)}
+                </span>
+
+              </div>
+
+            </th>
+
+            <td>{equipo.partidosJugados}</td>
+
+            <td class="col-detalle">
+              {equipo.ganados}
+            </td>
+
+            <td class="col-detalle">
+              {equipo.empatados}
+            </td>
+
+            <td class="col-detalle">
+              {equipo.perdidos}
+            </td>
+
+            <td class="col-detalle">
+              {equipo.golesFavor}
+            </td>
+
+            <td class="col-detalle">
+              {equipo.golesContra}
+            </td>
+
+            <td>
+              {diferenciaGoles(equipo.diferenciaGoles)}
+            </td>
+
+            <td class="clasificacion-puntos">
+              {equipo.puntos}
+            </td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <footer class="clasificacion-pie">
+
+    <p>
+      Temporada {clasificacion.temporada}
+      · Jornada {clasificacion.jornada}
+    </p>
+
+    <p>
+      PJ: Jugados · G: Ganados · E: Empatados · P: Perdidos
+      · GF: Goles a favor · GC: Goles en contra
+      · DG: Diferencia de goles · PTS: Puntos
+    </p>
+
+  </footer>
+
+</section>

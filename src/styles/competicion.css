@@ -1,0 +1,705 @@
+
+/* ========================================
+   CABECERA DE COMPETICIÓN
+======================================== */
+
+.competicion-hero {
+  position: relative;
+  padding: 65px 24px;
+  background: linear-gradient(
+    125deg,
+    var(--color-talavera-blue),
+    var(--color-talavera-dark)
+  );
+  color: white;
+  text-align: center;
+  border-bottom: 4px solid var(--color-talavera-gold);
+}
+
+.competicion-hero-contenido {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.competicion-hero-contenido > span {
+  color: var(--color-talavera-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.competicion-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 12px 0 20px;
+}
+
+.competicion-linea {
+  width: 70px;
+  height: 4px;
+  background: var(--color-talavera-gold);
+  margin: 0 auto 20px;
+}
+
+.competicion-hero p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
+.competicion-contenido {
+  padding: 50px 24px;
+  background: var(--color-talavera-light);
+  min-height: 60vh;
+}
+
+.competicion-contenedor {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   CLASIFICACIÓN
+======================================== */
+
+.clasificacion {
+  background: white;
+  border: 1px solid #e2e5eb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(32, 44, 69, 0.08);
+}
+
+.clasificacion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 28px;
+  background: var(--color-talavera-blue);
+  color: white;
+  border-bottom: 3px solid var(--color-talavera-gold);
+}
+
+.clasificacion-cabecera h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.clasificacion-cabecera span {
+  color: var(--color-talavera-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   TABLA
+======================================== */
+
+.clasificacion-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clasificacion-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.clasificacion-tabla thead {
+  background: #edf0f4;
+}
+
+.clasificacion-tabla thead th {
+  padding: 16px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-talavera-blue);
+  text-align: center;
+}
+
+.clasificacion-tabla td,
+.clasificacion-tabla tbody th {
+  padding: 14px 12px;
+  text-align: center;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.clasificacion-tabla .col-equipo {
+  text-align: left;
+}
+
+.clasificacion-fila:nth-child(even) {
+  background: #f8f9fb;
+}
+
+.clasificacion-fila {
+  transition: background 0.2s ease;
+}
+
+.clasificacion-fila:hover {
+  background: #edf0f4;
+}
+
+.clasificacion-posicion {
+  width: 65px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.clasificacion-equipo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.clasificacion-equipo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.clasificacion-equipo span {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.clasificacion-puntos {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-talavera-blue);
+  background: rgba(32, 44, 69, 0.04);
+}
+
+/* ========================================
+   DESTACAR AL TALAVERA
+======================================== */
+
+.clasificacion-tabla .fila-talavera,
+.clasificacion-tabla .fila-talavera:hover {
+  background: var(--color-talavera-blue);
+  color: white;
+}
+
+.fila-talavera td,
+.fila-talavera th {
+  border-bottom-color: var(--color-talavera-blue);
+}
+
+.fila-talavera .clasificacion-posicion {
+  color: var(--color-talavera-gold);
+  box-shadow: inset 4px 0 0 var(--color-talavera-gold);
+}
+
+.fila-talavera .clasificacion-puntos {
+  color: var(--color-talavera-gold);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ========================================
+   PIE DE LA TABLA
+======================================== */
+
+.clasificacion-pie {
+  padding: 22px 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.clasificacion-pie p:first-child {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .competicion-hero {
+    padding: 40px 16px;
+  }
+
+  .competicion-hero-contenido > span {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+  }
+
+  .competicion-hero p {
+    font-size: 0.75rem;
+  }
+
+  .competicion-contenido {
+    padding: 24px 12px;
+  }
+
+  .clasificacion-cabecera {
+    padding: 16px 12px;
+  }
+
+  .clasificacion-cabecera h2 {
+    font-size: 1.4rem;
+  }
+
+  .clasificacion-cabecera span {
+    font-size: 0.6rem;
+  }
+
+  .clasificacion-tabla {
+    font-size: 0.75rem;
+  }
+
+  .clasificacion-tabla thead th {
+    padding: 12px 5px;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+
+  .clasificacion-tabla td,
+  .clasificacion-tabla tbody th {
+    padding: 12px 5px;
+  }
+
+  .clasificacion-tabla .col-detalle {
+    display: none;
+  }
+
+  .clasificacion-posicion {
+    width: 32px;
+    font-size: 1.1rem;
+  }
+
+  .clasificacion-equipo {
+    gap: 7px;
+  }
+
+  .clasificacion-equipo img {
+    width: 28px;
+    height: 32px;
+  }
+
+  .clasificacion-equipo span {
+    font-size: 0.95rem;
+  }
+
+  .clasificacion-puntos {
+    font-size: 1.2rem;
+  }
+
+  .clasificacion-pie {
+    padding: 16px 12px;
+    font-size: 0.6rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .clasificacion-fila {
+    transition: none;
+  }
+
+}
+
+/* ========================================
+   NAVEGACIÓN DE COMPETICIÓN
+======================================== */
+
+.competicion-navegacion {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: white;
+  border: 1px solid #e2e5eb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 6px 24px rgba(32, 44, 69, 0.08);
+}
+
+.competicion-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 16px;
+  background: white;
+  color: var(--color-talavera-blue);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.competicion-tab:not(:last-child) {
+  border-right: 1px solid #e2e5eb;
+}
+
+.competicion-tab svg {
+  width: 30px;
+  height: 30px;
+}
+
+.competicion-tab span {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.competicion-tab:hover {
+  background: #edf0f4;
+}
+
+.competicion-tab.activa {
+  background: var(--color-talavera-red);
+  color: white;
+}
+
+.competicion-tab.activa::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-talavera-gold);
+}
+
+.competicion-tab:focus-visible {
+  outline: 3px solid var(--color-talavera-gold);
+  outline-offset: -5px;
+}
+
+/* ========================================
+   PANELES DE COMPETICIÓN
+======================================== */
+
+.competicion-panel[hidden] {
+  display: none;
+}
+
+/* Contenido provisional */
+
+.competicion-provisional {
+  padding: 50px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e5eb;
+  border-radius: 12px;
+}
+
+.competicion-provisional h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-talavera-blue);
+  margin-bottom: 12px;
+}
+
+.competicion-provisional p {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .competicion-navegacion {
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .competicion-tab {
+    padding: 16px 4px;
+    gap: 8px;
+  }
+
+  .competicion-tab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .competicion-tab span {
+    font-size: clamp(0.65rem, 3vw, 0.95rem);
+    letter-spacing: 0;
+  }
+
+  .competicion-provisional h2 {
+    font-size: 1.5rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .competicion-tab {
+    transition: none;
+  }
+
+}
+
+/* ========================================
+   CALENDARIO DE COMPETICIÓN
+======================================== */
+
+.calendario {
+  background: white;
+  border: 1px solid #e2e5eb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(32, 44, 69, 0.08);
+}
+
+/* Navegación entre jornadas */
+
+.calendario-navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 20px;
+}
+
+.calendario-flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-talavera-blue);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.calendario-flecha svg {
+  width: 24px;
+  height: 24px;
+}
+
+.calendario-flecha:hover:not(:disabled) {
+  background: var(--color-talavera-red);
+}
+
+.calendario-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.calendario-selector {
+  width: 220px;
+  max-width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid #d5dae2;
+  border-radius: 6px;
+  background: white;
+  color: var(--color-talavera-blue);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendario-flecha:focus-visible,
+.calendario-selector:focus-visible {
+  outline: 3px solid var(--color-talavera-gold);
+  outline-offset: 3px;
+}
+
+/* Fecha de la jornada */
+
+.calendario-jornada[hidden] {
+  display: none;
+}
+
+.calendario-fecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: #edf0f4;
+  color: var(--color-talavera-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-top: 1px solid #e2e5eb;
+  border-bottom: 1px solid #e2e5eb;
+}
+
+.calendario-fecha svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-talavera-red);
+}
+
+/* Encuentros */
+
+.calendario-partido {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    70px
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px 30px;
+  border-bottom: 1px solid #e2e5eb;
+}
+
+.calendario-partido:nth-child(even) {
+  background: #f8f9fb;
+}
+
+.calendario-equipo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.calendario-equipo img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.calendario-equipo span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.calendario-local {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.calendario-visitante {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.calendario-vs {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+/* Destacar partido del Talavera */
+
+.calendario-partido.calendario-talavera {
+  background: var(--color-talavera-blue);
+  color: white;
+  box-shadow: inset 4px 0 0 var(--color-talavera-gold);
+}
+
+.calendario-talavera .calendario-vs {
+  color: var(--color-talavera-gold);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .calendario-navegacion {
+    gap: 12px;
+    padding: 20px 12px;
+  }
+
+  .calendario-flecha {
+    width: 38px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .calendario-selector {
+    width: 160px;
+    min-width: 0;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .calendario-fecha {
+    padding: 12px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+
+  .calendario-fecha svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .calendario-partido {
+    grid-template-columns:
+      minmax(0, 1fr)
+      22px
+      minmax(0, 1fr);
+    gap: 6px;
+    padding: 16px 8px;
+  }
+
+  .calendario-equipo {
+    gap: 6px;
+  }
+
+  .calendario-equipo img {
+    width: 28px;
+    height: 34px;
+  }
+
+  .calendario-equipo span {
+    font-size: 0.85rem;
+  }
+
+  .calendario-vs {
+    font-size: 1rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .calendario-flecha {
+    transition: none;
+  }
+
+}

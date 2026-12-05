@@ -1,0 +1,339 @@
+
+---
+import historico from '../../data/historico-resultados.json';
+import equipos from '../../data/equipos.json';
+
+const escudos = new Map(
+  equipos.equipos.map(equipo => [
+    equipo.id,
+    equipo.escudo
+  ])
+);
+
+const jornadaInicial = historico.ultimaJornada;
+
+function nombreEquipo(nombre: string) {
+  return nombre
+    .replace(/\s+"A"$/, '')
+    .replace(/\s+"([B-Z])"$/, '\u00A0$1')
+    .trim();
+}
+
+function formatearFecha(fecha: string) {
+  return new Intl.DateTimeFormat('es-ES', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(new Date(fecha));
+}
+---
+
+<section class="calendario" id="resultados">
+
+  <header class="clasificacion-cabecera">
+
+    <h2>RESULTADOS DE COMPETICIÓN</h2>
+
+    <span>TEMPORADA {historico.temporada}</span>
+
+  </header>
+
+  <!-- Selector de jornadas -->
+
+  <div class="flex items-center justify-center gap-3 p-4 sm:p-6">
+
+    <button
+      id="resultado-anterior"
+      type="button"
+      aria-label="Jornada anterior"
+      class="flex h-11 w-11 shrink-0 items-center
+             justify-center rounded-md
+             bg-talavera-blue text-white
+             hover:bg-talavera-red
+             disabled:opacity-30
+             disabled:cursor-not-allowed
+             transition-colors"
+      disabled={jornadaInicial === 1}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+
+    <select
+      id="selector-resultados"
+      aria-label="Seleccionar jornada de resultados"
+      class="h-11 w-full max-w-64 rounded-md
+             border border-gray-200 bg-white
+             px-4 font-bold text-talavera-blue
+             outline-talavera-gold"
+    >
+      {historico.jornadas.map(jornada => (
+        <option
+          value={jornada.jornada}
+          selected={jornada.jornada === jornadaInicial}
+        >
+          Jornada {jornada.jornada}
+        </option>
+      ))}
+    </select>
+
+    <button
+      id="resultado-siguiente"
+      type="button"
+      aria-label="Jornada siguiente"
+      class="flex h-11 w-11 shrink-0 items-center
+             justify-center rounded-md
+             bg-talavera-blue text-white
+             hover:bg-talavera-red
+             disabled:opacity-30
+             disabled:cursor-not-allowed
+             transition-colors"
+      disabled={jornadaInicial === historico.ultimaJornada}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Resultados de cada jornada -->
+
+  {historico.jornadas.map(jornada => (
+
+    <div
+      class="resultado-jornada"
+      data-jornada={jornada.jornada}
+      hidden={jornada.jornada !== jornadaInicial}
+    >
+
+      <div class="calendario-fecha">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+
+        <span>
+          {formatearFecha(jornada.fechaPrevista)}
+        </span>
+
+      </div>
+
+      <div class="calendario-partidos">
+
+        {jornada.partidos.map(partido => (
+
+          <article
+            class:list={[
+              'calendario-partido',
+              'grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)]!',
+              'md:grid-cols-[minmax(0,1fr)_90px_minmax(0,1fr)]!',
+              {
+                'calendario-talavera': partido.esTalavera
+              }
+            ]}
+          >
+
+            <!-- Equipo local -->
+
+            <div class="calendario-equipo calendario-local">
+
+              <span>
+                {nombreEquipo(partido.local.nombre)}
+              </span>
+
+              {escudos.get(partido.local.id) && (
+                <img
+                  src={escudos.get(partido.local.id)}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+              )}
+
+            </div>
+
+            <!-- Marcador -->
+
+            <div
+              class:list={[
+                'flex items-center justify-center',
+                'gap-1 rounded-md py-2 md:gap-2',
+                'font-display font-extrabold',
+                'text-lg md:text-2xl tabular-nums',
+                partido.esTalavera
+                  ? 'bg-talavera-dark text-talavera-gold'
+                  : 'bg-[#edf0f4] text-talavera-blue'
+              ]}
+            >
+
+              {partido.tieneResultado &&
+               partido.local.goles !== null &&
+               partido.visitante.goles !== null ? (
+
+                <>
+                  <span>{partido.local.goles}</span>
+                  <span class="opacity-50">-</span>
+                  <span>{partido.visitante.goles}</span>
+                </>
+
+              ) : (
+
+                <span class="text-sm">VS</span>
+
+              )}
+
+            </div>
+
+            <!-- Equipo visitante -->
+
+            <div class="calendario-equipo calendario-visitante">
+
+              {escudos.get(partido.visitante.id) && (
+                <img
+                  src={escudos.get(partido.visitante.id)}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+              )}
+
+              <span>
+                {nombreEquipo(partido.visitante.nombre)}
+              </span>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </div>
+
+  ))}
+
+  <footer class="clasificacion-pie">
+
+    <p>Temporada {historico.temporada}</p>
+
+    <p>
+      Resultados sujetos a posibles modificaciones.
+    </p>
+
+  </footer>
+
+</section>
+
+<script>
+
+  const selector =
+    document.querySelector<HTMLSelectElement>(
+      '#selector-resultados'
+    );
+
+  const anterior =
+    document.querySelector<HTMLButtonElement>(
+      '#resultado-anterior'
+    );
+
+  const siguiente =
+    document.querySelector<HTMLButtonElement>(
+      '#resultado-siguiente'
+    );
+
+  const jornadas =
+    document.querySelectorAll<HTMLElement>(
+      '.resultado-jornada'
+    );
+
+  function actualizarResultados() {
+
+    if (!selector) return;
+
+    const jornadaSeleccionada = selector.value;
+
+    jornadas.forEach(jornada => {
+
+      jornada.hidden =
+        jornada.dataset.jornada !== jornadaSeleccionada;
+
+    });
+
+    if (anterior) {
+      anterior.disabled =
+        selector.selectedIndex === 0;
+    }
+
+    if (siguiente) {
+      siguiente.disabled =
+        selector.selectedIndex ===
+        selector.options.length - 1;
+    }
+
+  }
+
+  selector?.addEventListener(
+    'change',
+    actualizarResultados
+  );
+
+  anterior?.addEventListener('click', () => {
+
+    if (!selector || selector.selectedIndex <= 0) return;
+
+    selector.selectedIndex--;
+
+    actualizarResultados();
+
+  });
+
+  siguiente?.addEventListener('click', () => {
+
+    if (
+      !selector ||
+      selector.selectedIndex >= selector.options.length - 1
+    ) return;
+
+    selector.selectedIndex++;
+
+    actualizarResultados();
+
+  });
+
+  actualizarResultados();
+
+</script>
