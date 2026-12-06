@@ -4,6 +4,19 @@ name: Actualizar datos deportivos
 on:
   workflow_dispatch:
 
+  schedule:
+    # Lunes a viernes
+    - cron: '0 21 * * 1-5'
+      timezone: 'Europe/Madrid'
+
+    # Sábados
+    - cron: '0 12,18,22 * * 6'
+      timezone: 'Europe/Madrid'
+
+    # Domingos
+    - cron: '0 12,15,18,21 * * 0'
+      timezone: 'Europe/Madrid'
+
 permissions:
   contents: write
 
