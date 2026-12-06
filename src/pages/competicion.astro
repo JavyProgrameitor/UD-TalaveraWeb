@@ -1,16 +1,26 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
+
 import Clasificacion from "../components/competicion/Clasificacion.astro";
-import clasificacion from "../data/clasificacion.json";
 import NavegacionCompeticion from "../components/competicion/NavegacionCompeticion.astro";
-import "../styles/competicion.css";
 import Calendario from "../components/competicion/Calendario.astro";
 import Resultados from "../components/competicion/Resultados.astro";
+import Eliminatorias from "../components/competicion/Eliminatorias.astro";
+
+import clasificacion from "../data/clasificacion.json";
+import copa from "../data/copa.json";
+import playoffs from "../data/playoffs.json";
+
+import "../styles/competicion.css";
 ---
 
 <Layout title="Competición | UD Talavera">
+
   <section class="competicion-hero">
+
     <div class="competicion-hero-contenido">
+
       <span>TEMPORADA {clasificacion.temporada}</span>
 
       <h1>COMPETICIÓN</h1>
@@ -18,13 +28,17 @@ import Resultados from "../components/competicion/Resultados.astro";
       <div class="competicion-linea"></div>
 
       <p>
-        {clasificacion.competicion}· Grupo {clasificacion.grupo}
+        {clasificacion.competicion} · Grupo {clasificacion.grupo}
       </p>
+
     </div>
+
   </section>
 
   <section class="competicion-contenido">
+
     <div class="competicion-contenedor">
+
       <NavegacionCompeticion />
 
       <!-- Clasificación -->
@@ -36,15 +50,47 @@ import Resultados from "../components/competicion/Resultados.astro";
       <!-- Calendario -->
 
       <div class="competicion-panel" id="panel-calendario" hidden>
-        <div class="competicion-panel" id="panel-calendario" hidden>
-          <Calendario />
-        </div>
+        <Calendario />
       </div>
 
       <!-- Resultados -->
+
       <div class="competicion-panel" id="panel-resultados" hidden>
         <Resultados />
       </div>
+
+      <!-- Copa -->
+
+      {copa.disponible && (
+
+        <div class="competicion-panel" id="panel-copa" hidden>
+
+          <Eliminatorias
+            titulo="COPA EXTREMADURA"
+            datos={copa}
+          />
+
+        </div>
+
+      )}
+
+      <!-- Play-offs -->
+
+      {playoffs.disponible && (
+
+        <div class="competicion-panel" id="panel-playoffs" hidden>
+
+          <Eliminatorias
+            titulo="FASE FINAL"
+            datos={playoffs}
+          />
+
+        </div>
+
+      )}
+
     </div>
+
   </section>
+
 </Layout>

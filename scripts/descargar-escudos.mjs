@@ -31,7 +31,15 @@ async function existeArchivo(ruta) {
   }
 }
 
-async function descargarEscudo(equipo) {
+export async function descargarEscudo(equipo) {
+
+  if (!Number.isSafeInteger(equipo.id) || equipo.id <= 0) {
+    throw new Error('Identificador de equipo no válido');
+  }
+
+  await fs.mkdir(DIRECTORIO_ESCUDOS, {
+    recursive: true,
+  });
   const nombreArchivo = `${equipo.id}.webp`;
 
   const destino = path.join(
@@ -180,7 +188,15 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error('Error:', error.message);
-  process.exitCode = 1;
-});
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) ===
+    fileURLToPath(import.meta.url)
+) {
+
+  main().catch(error => {
+    console.error('Error:', error.message);
+    process.exitCode = 1;
+  });
+
+}

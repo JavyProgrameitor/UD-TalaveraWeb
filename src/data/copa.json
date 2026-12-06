@@ -1,0 +1,67 @@
+{
+  "temporada": "2026/2027",
+  "disponible": true,
+  "competiciones": [
+    {
+      "temporada": "2026/2027",
+      "competicion": "COPA EXTREMADURA MASCULINA",
+      "fuente": "FEXFUTBOL",
+      "equipo": 2175,
+      "totalPartidos": 2,
+      "partidosDisputados": 2,
+      "partidosPendientes": 0,
+      "partidos": [
+        {
+          "ronda": "Treintaidosavos",
+          "fase": "Treintaidosavos",
+          "tipoPartido": "sin-especificar",
+          "fecha": "2026-10-11",
+          "hora": "12:30",
+          "local": {
+            "id": 2118900,
+            "nombre": "A.D. LOBON",
+            "goles": 2,
+            "escudo": "/images/equipos/2118900.webp"
+          },
+          "visitante": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\"",
+            "goles": 3,
+            "escudo": "/images/EscudoUD-Talavera.png"
+          },
+          "esLocal": false,
+          "tieneResultado": true,
+          "estado": "victoria",
+          "estadoFederativo": "G"
+        },
+        {
+          "ronda": "Dieciseisavos",
+          "fase": "Dieciseisavos",
+          "tipoPartido": "sin-especificar",
+          "fecha": "2026-11-01",
+          "hora": "12:15",
+          "local": {
+            "id": 2175,
+            "nombre": "U.D. TALAVERA \"A\"",
+            "goles": 0,
+            "escudo": "/images/EscudoUD-Talavera.png"
+          },
+          "visitante": {
+            "id": 2054219,
+            "nombre": "C.P. GRAN MAESTRE \"A\"",
+            "goles": 2,
+            "escudo": "/images/equipos/2054219.webp"
+          },
+          "esLocal": true,
+          "tieneResultado": true,
+          "estado": "derrota",
+          "estadoFederativo": "P"
+        }
+      ],
+      "eliminatorias": [],
+      "idCompeticion": 22923493,
+      "idGrupo": 22923494,
+      "tipo": "copa"
+    }
+  ]
+}

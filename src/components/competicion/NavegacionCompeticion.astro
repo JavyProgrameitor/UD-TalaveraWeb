@@ -1,6 +1,20 @@
+---
+import copa from '../../data/copa.json';
+import playoffs from '../../data/playoffs.json';
 
+const totalPestanas =
+  3 +
+  Number(copa.disponible) +
+  Number(playoffs.disponible);
+---
 <nav
-  class="competicion-navegacion"
+  class:list={[
+    'competicion-navegacion',
+    {
+      'grid-cols-2! md:grid-cols-4!': totalPestanas === 4,
+      'grid-cols-2! md:grid-cols-5!': totalPestanas === 5
+    }
+  ]}
   aria-label="Apartados de competición"
 >
 
@@ -86,6 +100,71 @@
     <span>RESULTADOS</span>
 
   </button>
+
+
+  {copa.disponible && (
+
+    <button
+      type="button"
+      class="competicion-tab"
+      data-panel="panel-copa"
+      aria-controls="panel-copa"
+      aria-pressed="false"
+    >
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="8" r="6" />
+        <path d="M9 13.2 7 22l5-3 5 3-2-8.8" />
+        <path d="m10 8 1.5 1.5L14 7" />
+      </svg>
+
+      <span>COPA</span>
+
+    </button>
+
+  )}
+
+  {playoffs.disponible && (
+
+    <button
+      type="button"
+      class="competicion-tab"
+      data-panel="panel-playoffs"
+      aria-controls="panel-playoffs"
+      aria-pressed="false"
+    >
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 4h5v6h5v4h5" />
+        <path d="M3 20h5v-6h5" />
+        <path d="m15 11 3 3-3 3" />
+        <path d="M18 14h3" />
+      </svg>
+
+      <span>PLAY-OFFS</span>
+
+    </button>
+
+  )}
+
 
 </nav>
 

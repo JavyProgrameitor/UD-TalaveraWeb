@@ -1,0 +1,13 @@
+{
+  "fuente": "FEXFUTBOL",
+  "totalEquipos": 1,
+  "equipos": [
+    {
+      "id": 2054219,
+      "nombre": "C.P. GRAN MAESTRE \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000240_GRAN_MAESTRE.jpg",
+      "escudo": "/images/equipos/2054219.webp"
+    }
+  ]
+}

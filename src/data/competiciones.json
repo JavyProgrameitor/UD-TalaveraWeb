@@ -1,0 +1,34 @@
+{
+  "temporada": "2026/2027",
+  "fuente": "FEXFUTBOL",
+  "equipo": 2175,
+  "totalCompeticiones": 2,
+  "competiciones": [
+    {
+      "idCompeticion": 22923449,
+      "idGrupo": 22923451,
+      "nombre": "LIGA ALMA - PRIMERA DIVISION EXTREMEÑA",
+      "categoria": "PRIMERA DIVISION EXTREMEÑA",
+      "grupo": "GRUPO ALMA #5",
+      "tipo": "liga",
+      "puntos": 20,
+      "posicion": 1,
+      "urlCompeticion": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisCompeticiones_Vis?&cod_primaria=1000123&codcompeticion=22923449",
+      "urlGrupo": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=22923451",
+      "urlFicha": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=2175&codgrupo=22923451"
+    },
+    {
+      "idCompeticion": 22923493,
+      "idGrupo": 22923494,
+      "nombre": "COPA EXTREMADURA MASCULINA",
+      "categoria": "PRIMERA DIVISION EXTREMEÑA",
+      "grupo": "COPA EXTREMADURA MASCULINA",
+      "tipo": "copa",
+      "puntos": null,
+      "posicion": null,
+      "urlCompeticion": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisCompeticiones_Vis?&cod_primaria=1000123&codcompeticion=22923493",
+      "urlGrupo": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=22923494",
+      "urlFicha": "https://www.fexfutbol.com/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=2175&codgrupo=22923494"
+    }
+  ]
+}
