@@ -2,14 +2,119 @@
 import proximaJornada from "../data/proxima-jornada.json";
 import equipos from "../data/equipos.json";
 import clasificacion from "../data/clasificacion.json";
+import copa from "../data/copa.json";
+import playoffs from "../data/playoffs.json";
 
-const partido = proximaJornada.partidoTalavera;
+interface Equipo {
+  id: number | null;
+  nombre: string;
+  escudo?: string | null;
+}
 
-const temporadaFinalizada = proximaJornada.jornada === null;
+interface Partido {
+  competicion: string;
+  etiqueta: string;
+  fecha: string | null;
+  hora: string | null;
+  estadio: string | null;
+  local: Equipo;
+  visitante: Equipo;
+}
 
-const local = equipos.equipos.find((e) => e.id === partido?.local.id);
+interface CompeticionEliminatoria {
+  competicion: string;
+  partidos: {
+    ronda: string;
+    fecha: string | null;
+    hora: string | null;
+    local: Equipo;
+    visitante: Equipo;
+    tieneResultado: boolean;
+  }[];
+}
 
-const visitante = equipos.equipos.find((e) => e.id === partido?.visitante.id);
+const estadoLiga = proximaJornada.estadoLiga;
+
+const partidosPendientes: Partido[] = [];
+
+// 1. Próximo partido de liga
+
+const partidoLiga = proximaJornada.partidoTalavera;
+
+if (partidoLiga) {
+  partidosPendientes.push({
+    competicion: clasificacion.competicion,
+    etiqueta: `JORNADA ${partidoLiga.jornada}`,
+    fecha: partidoLiga.fecha,
+    hora: partidoLiga.hora,
+    estadio: partidoLiga.estadio,
+    local: {
+      ...partidoLiga.local,
+      escudo: equipos.equipos.find((e) => e.id === partidoLiga.local.id)
+        ?.escudo,
+    },
+    visitante: {
+      ...partidoLiga.visitante,
+      escudo: equipos.equipos.find((e) => e.id === partidoLiga.visitante.id)
+        ?.escudo,
+    },
+  });
+}
+
+// 2. Próximos partidos de Copa y play-offs
+
+const competicionesAdicionales: CompeticionEliminatoria[] = [
+  ...copa.competiciones,
+  ...playoffs.competiciones,
+];
+
+for (const competicion of competicionesAdicionales) {
+  for (const encuentro of competicion.partidos) {
+    if (encuentro.tieneResultado) continue;
+
+    partidosPendientes.push({
+      competicion: competicion.competicion,
+      etiqueta: encuentro.ronda,
+      fecha: encuentro.fecha,
+      hora: encuentro.hora,
+      estadio: null,
+      local: encuentro.local,
+      visitante: encuentro.visitante,
+    });
+  }
+}
+
+// 3. Ordenar cronológicamente
+
+function fechaOrdenacion(partido: Partido) {
+  if (!partido.fecha) {
+    return Number.POSITIVE_INFINITY;
+  }
+
+  const fecha = Date.parse(`${partido.fecha}T${partido.hora || "23:59"}:00Z`);
+
+  return Number.isFinite(fecha) ? fecha : Number.POSITIVE_INFINITY;
+}
+
+partidosPendientes.sort((a, b) => {
+  const fechaA = fechaOrdenacion(a);
+  const fechaB = fechaOrdenacion(b);
+
+  if (fechaA === fechaB) return 0;
+
+  return fechaA < fechaB ? -1 : 1;
+});
+
+// 4. Seleccionar el próximo encuentro
+
+const partido = partidosPendientes[0] ?? null;
+
+const local = partido?.local;
+const visitante = partido?.visitante;
+
+const ligaFinalizada = estadoLiga === "finalizada";
+
+const ligaPendienteDeCierre = estadoLiga === "pendiente-de-cierre";
 
 function nombreEquipo(nombre: string) {
   return nombre
@@ -17,6 +122,7 @@ function nombreEquipo(nombre: string) {
     .replace(/\s+"([B-Z])"$/, "\u00A0$1")
     .trim();
 }
+
 const fecha = partido?.fecha
   ? new Intl.DateTimeFormat("es-ES", {
       weekday: "long",
@@ -36,16 +142,12 @@ const hora = partido?.hora
   <header class="partido-cabecera">
     <h3>PRÓXIMO PARTIDO</h3>
 
-    <span>
-      {temporadaFinalizada
-        ? clasificacion.temporada
-        : `JORNADA ${proximaJornada.jornada}`}
-    </span>
+    <span>{partido?.etiqueta ?? clasificacion.temporada}</span>
   </header>
 
   {partido ? (
     <div class="partido-contenido">
-      <p class="partido-competicion">{clasificacion.competicion}</p>
+      <p class="partido-competicion">{partido.competicion}</p>
 
       <div class="partido-enfrentamiento">
         <!-- Equipo local -->
@@ -91,11 +193,11 @@ const hora = partido?.hora
       </div>
 
       <footer class="partido-pie">
-        {fecha && <p class="proximo-fecha">{fecha}</p>}
+        <p class="proximo-fecha">{fecha ?? "Fecha pendiente de confirmar"}</p>
 
         <p class="proximo-hora">{hora}</p>
 
-        {partido.estadio && (
+        {
           <div class="proximo-estadio">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -113,86 +215,69 @@ const hora = partido?.hora
               <circle cx="12" cy="10" r="3" />
             </svg>
 
-            <span>{partido.estadio}</span>
+            <span>{partido.estadio ?? "Estadio pendiente de confirmar"}</span>
           </div>
-        )}
+        }
       </footer>
     </div>
+  ) : (
+    <div class="partido-contenido">
+      <p class="partido-competicion">{clasificacion.competicion}</p>
 
-) : (
-  <div class="partido-contenido">
-
-    <p class="partido-competicion">
-      {clasificacion.competicion}
-    </p>
-
-    <div class="flex flex-col items-center justify-center
-                gap-4 px-6 py-8 text-center flex-1">
-
-      <div class="flex h-20 w-20 items-center justify-center
+      <div
+        class="flex flex-col items-center justify-center
+                gap-4 px-6 py-8 text-center flex-1"
+      >
+        <div
+          class="flex h-20 w-20 items-center justify-center
                   rounded-full bg-talavera-blue
-                  text-talavera-gold">
-
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+                  text-talavera-gold"
         >
-          <path d="M8 21h8" />
-          <path d="M12 17v4" />
-          <path d="M7 4h10v7a5 5 0 0 1-10 0V4Z" />
-          <path d="M7 6H4v2a4 4 0 0 0 4 4" />
-          <path d="M17 6h3v2a4 4 0 0 1-4 4" />
-        </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-10 w-10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+            <path d="M7 4h10v7a5 5 0 0 1-10 0V4Z" />
+            <path d="M7 6H4v2a4 4 0 0 0 4 4" />
+            <path d="M17 6h3v2a4 4 0 0 1-4 4" />
+          </svg>
+        </div>
 
-      </div>
+        {ligaPendienteDeCierre
+          ? "LIGA PENDIENTE DE CIERRE"
+          : ligaFinalizada
+            ? "LIGA REGULAR FINALIZADA"
+            : "PRÓXIMO PARTIDO PENDIENTE"}
 
-      <h4 class="font-display text-3xl font-extrabold
-                 text-talavera-blue">
+        <div class="h-0.75 w-12 bg-talavera-gold"></div>
 
-        {temporadaFinalizada
-          ? 'TEMPORADA FINALIZADA'
-          : 'PRÓXIMO PARTIDO PENDIENTE'}
+        {ligaPendienteDeCierre
+          ? "Estamos pendientes de los últimos resultados de liga."
+          : ligaFinalizada
+            ? "No hay nuevos encuentros programados por el momento."
+            : "Estamos pendientes de conocer el próximo encuentro."}
 
-      </h4>
-
-      <div class="h-0.75 w-12 bg-talavera-gold"></div>
-
-      <p class="text-sm font-medium leading-relaxed
-                text-talavera-blue">
-
-        {temporadaFinalizada
-          ? 'Gracias por acompañarnos durante toda la temporada.'
-          : 'Estamos pendientes de conocer el próximo encuentro.'}
-
-      </p>
-
-      {temporadaFinalizada && (
-        <p class="text-xs text-gray-500">
-          Nos vemos en la próxima competición.
-        </p>
-      )}
-
-      <a
-        href="/competicion"
-        class="mt-2 rounded-md border border-talavera-gold
+        <a
+          href="/competicion"
+          class="mt-2 rounded-md border border-talavera-gold
                px-5 py-3 text-xs font-bold uppercase
                tracking-wide text-talavera-blue
                transition-colors hover:bg-talavera-gold"
-      >
-        {temporadaFinalizada
-          ? 'Consultar clasificación final'
-          : 'Consultar competición'}
-      </a>
-
+        >
+          {ligaFinalizada
+            ? "Consultar clasificación final"
+            : "Consultar competición"}
+        </a>
+      </div>
     </div>
-
-  </div>
-)}
+  )}
 </article>

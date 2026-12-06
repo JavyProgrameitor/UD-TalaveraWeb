@@ -1096,8 +1096,92 @@ async function extraerProximaJornada(
 
   return datos;
 }
+function determinarEstadoLiga(
+  jornadaActual,
+  calendario,
+  historico
+) {
 
+  if (jornadaActual < calendario.totalJornadas) {
+    return 'en-curso';
+  }
 
+  if (
+    historico.partidosPendientes === 0 &&
+    historico.partidosDisputados === calendario.totalPartidos
+  ) {
+    return 'finalizada';
+  }
+
+  return 'pendiente-de-cierre';
+
+}
+
+function probarEstadosLiga() {
+
+  const calendario = {
+    totalJornadas: 26,
+    totalPartidos: 182,
+  };
+
+  const casos = [
+    {
+      jornada: 10,
+      disputados: 70,
+      pendientes: 0,
+      esperado: 'en-curso',
+    },
+    {
+      jornada: 26,
+      disputados: 180,
+      pendientes: 2,
+      esperado: 'pendiente-de-cierre',
+    },
+    {
+      jornada: 26,
+      disputados: 182,
+      pendientes: 0,
+      esperado: 'finalizada',
+    },
+    {
+      jornada: 26,
+      disputados: 181,
+      pendientes: 0,
+      esperado: 'pendiente-de-cierre',
+    },
+  ];
+
+  const resultados = casos.map(caso => {
+
+    const estado = determinarEstadoLiga(
+      caso.jornada,
+      calendario,
+      {
+        partidosDisputados: caso.disputados,
+        partidosPendientes: caso.pendientes,
+      }
+    );
+
+    return {
+      Jornada: caso.jornada,
+      Disputados: caso.disputados,
+      Pendientes: caso.pendientes,
+      Esperado: caso.esperado,
+      Obtenido: estado,
+      Correcto: estado === caso.esperado,
+    };
+
+  });
+
+  console.table(resultados);
+
+  if (resultados.some(r => !r.Correcto)) {
+    throw new Error('Error en las pruebas de estado de liga');
+  }
+
+  console.log('Todas las pruebas superadas.');
+
+}
 
 async function main() {
 
@@ -1145,38 +1229,8 @@ async function main() {
       htmlCalendario
     );
 
-    // 3. Comprobar si existe una próxima jornada
 
-    if (jornadaActual >= calendario.totalJornadas) {
-      throw new Error(
-        'Fin de temporada: pendiente de gestionar'
-      );
-    }
-
-    // 4. Descargar próxima jornada
-
-    const htmlProximaJornada = await descargarHTML(
-      urlJornada(jornadaActual + 1),
-      sesion,
-      '.font_widgetL h4 a'
-    );
-
-    // 5. Extraer equipos y escudos
-
-    const equipos = await extraerEquipos(
-      clasificacion,
-      htmlProximaJornada
-    );
-
-    // 6. Extraer horarios y estadios
-
-    const proximaJornada = await extraerProximaJornada(
-      clasificacion,
-      calendario,
-      htmlProximaJornada
-    );
-
-    // 7. Recuperar histórico
+    // 3. Recuperar histórico
 
     const historico = await extraerHistoricoResultados(
       clasificacion,
@@ -1184,6 +1238,92 @@ async function main() {
       sesion,
       htmlClasificacion
     );
+
+    // 4. Determinar el estado de la liga regular
+
+    const existeProximaJornada =
+      jornadaActual < calendario.totalJornadas;
+
+    const estadoLiga = determinarEstadoLiga(
+      jornadaActual,
+      calendario,
+      historico
+    );
+
+    console.log(`\nEstado de la liga regular: ${estadoLiga}`);
+
+    clasificacion.estadoLiga = estadoLiga;
+
+    // 5. Preparar equipos y próxima jornada
+
+    let equipos;
+    let proximaJornada;
+
+    if (existeProximaJornada) {
+
+      // Liga regular en curso
+
+      const htmlProximaJornada = await descargarHTML(
+        urlJornada(jornadaActual + 1),
+        sesion,
+        '.font_widgetL h4 a'
+      );
+
+      equipos = await extraerEquipos(
+        clasificacion,
+        htmlProximaJornada
+      );
+
+      proximaJornada = await extraerProximaJornada(
+        clasificacion,
+        calendario,
+        htmlProximaJornada
+      );
+
+      proximaJornada.estadoLiga = estadoLiga;
+
+    } else {
+
+      // Última jornada de la liga regular
+
+      console.log(
+        'No existen más jornadas en el calendario regular.'
+      );
+
+      // Conservar el catálogo de equipos y escudos
+
+      equipos = JSON.parse(
+        await fs.readFile(
+          path.join(DATA_DIR, 'equipos.json'),
+          'utf8'
+        )
+      );
+
+      if (
+        equipos.temporada !== clasificacion.temporada ||
+        !Array.isArray(equipos.equipos) ||
+        equipos.equipos.length !== clasificacion.equipos.length ||
+        !clasificacion.equipos.every(e =>
+          equipos.equipos.some(c => c.id === e.id)
+        )
+      ) {
+        throw new Error(
+          'El catálogo de equipos no corresponde a la liga actual'
+        );
+      }
+
+      proximaJornada = {
+
+        temporada: clasificacion.temporada,
+        fuente: 'FEXFUTBOL',
+        estadoLiga,
+        jornada: null,
+        partidos: [],
+        partidoTalavera: null,
+
+      };
+
+    }
 
     // 8. Obtener resultados de la última jornada
 
@@ -1262,8 +1402,20 @@ async function main() {
 
 }
 
-main().catch(error => {
-  console.error('Error:', error.message);
-  process.exitCode = 1;
-});
+if (process.argv.includes('--test-estados')) {
 
+  try {
+    probarEstadosLiga();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+
+} else {
+
+  main().catch(error => {
+    console.error('Error:', error.message);
+    process.exitCode = 1;
+  });
+
+}
