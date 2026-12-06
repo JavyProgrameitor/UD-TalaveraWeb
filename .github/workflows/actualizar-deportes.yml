@@ -1,0 +1,70 @@
+
+name: Actualizar datos deportivos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-deportes
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar ImageMagick
+        run: |
+          if ! command -v magick >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+
+          if ! command -v magick >/dev/null 2>&1; then
+            echo "ImageMagick 7 no está disponible"
+            exit 1
+          fi
+
+          magick -version
+
+      - name: Validar lógica de liga
+        run: npm run test:liga
+
+      - name: Actualizar datos deportivos
+        run: npm run actualizar:deportes
+
+      - name: Compilar Astro
+        run: npm run build
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add src/data/ public/images/equipos/
+
+          if git diff --cached --quiet; then
+            echo "No existen cambios deportivos."
+          else
+            git commit -m "chore: actualizar datos deportivos"
+            git push origin main
+          fi

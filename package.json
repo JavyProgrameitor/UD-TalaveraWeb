@@ -9,7 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "actualizar:liga": "node scripts/actualizar-fexfutbol.mjs",
+    "actualizar:competiciones": "node scripts/actualizar-competiciones.mjs",
+    "actualizar:deportes": "npm run actualizar:liga && npm run actualizar:competiciones",
+    "test:liga": "node scripts/actualizar-fexfutbol.mjs --test-estados"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",
