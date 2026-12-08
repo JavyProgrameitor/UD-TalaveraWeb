@@ -1,0 +1,53 @@
+
+---
+import TarjetaJugador from './TarjetaJugador.astro';
+import plantilla from '../../data/plantilla.json';
+import datosExtra from '../../data/plantilla-extra.json';
+
+interface JugadorExtra {
+  nombreDeportivo?: string | null;
+  dorsal?: number | null;
+  posicion?: string | null;
+}
+
+const extras = datosExtra.jugadores as Record<string, JugadorExtra>;
+---
+
+<section id="plantilla" class="bg-talavera-light py-12 md:py-20">
+
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+    <div class="mb-10">
+      <span class="text-sm font-semibold uppercase tracking-widest
+                   text-talavera-red">
+        Temporada {plantilla.temporada}
+      </span>
+
+      <h2 class="mt-2 font-display text-5xl font-extrabold
+                 uppercase text-talavera-blue md:text-6xl">
+        Nuestra plantilla
+      </h2>
+
+      <div class="mt-4 h-1 w-20 bg-talavera-gold"></div>
+
+      <p class="mt-4 text-sm text-talavera-blue/70">
+        {plantilla.totalJugadores} jugadores · Primer equipo
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3
+                md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
+
+      {plantilla.jugadores.map(jugador => (
+        <TarjetaJugador
+          id={jugador.id}
+          nombre={jugador.nombre}
+          {...extras[jugador.id]}
+        />
+      ))}
+
+    </div>
+
+  </div>
+
+</section>

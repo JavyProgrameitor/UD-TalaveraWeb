@@ -1,0 +1,12 @@
+{
+  "jugadores": {
+    "valentin-doncel-martinez": {
+      "nombreDeportivo": "Valentín Doncel"
+    }
+  },
+  "cuerpoTecnico": {
+    "francisco-a-blanco-sanchez": {
+      "cargo": "Preparador físico"
+    }
+  }
+}

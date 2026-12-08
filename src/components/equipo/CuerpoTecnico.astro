@@ -1,0 +1,60 @@
+
+---
+import TarjetaTecnico from './TarjetaTecnico.astro';
+import plantilla from '../../data/plantilla.json';
+import datosExtra from '../../data/plantilla-extra.json';
+
+interface TecnicoExtra {
+  cargo?: string | null;
+}
+
+const extras = datosExtra.cuerpoTecnico as Record<string, TecnicoExtra>;
+
+const cuerpoTecnico = [
+  ...plantilla.tecnicos,
+  ...plantilla.delegados
+];
+---
+
+<section id="cuerpo-tecnico" class="bg-talavera-light py-10 md:py-14">
+
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+    <div class="mb-10">
+
+      <span class="text-sm font-semibold uppercase tracking-widest
+                   text-talavera-red">
+        El equipo detrás del equipo
+      </span>
+
+      <h2 class="mt-2 font-display text-5xl font-extrabold
+                 uppercase text-talavera-blue md:text-6xl">
+        Cuerpo técnico
+      </h2>
+
+      <div class="mt-4 h-1 w-20 bg-talavera-gold"></div>
+
+      <p class="mt-4 text-sm text-talavera-blue/70">
+        {plantilla.totalTecnicos} técnicos ·
+        {plantilla.totalDelegados} delegado
+      </p>
+
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3
+                md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
+
+      {cuerpoTecnico.map(tecnico => (
+        <TarjetaTecnico
+          id={tecnico.id}
+          nombre={tecnico.nombre}
+          tipo={tecnico.tipo === 'delegado' ? 'delegado' : 'tecnico'}
+          cargo={extras[tecnico.id]?.cargo}
+        />
+      ))}
+
+    </div>
+
+  </div>
+
+</section>

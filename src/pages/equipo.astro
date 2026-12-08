@@ -1,0 +1,29 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+import CabeceraEquipo from '../components/equipo/CabeceraEquipo.astro';
+import NavegacionEquipo from '../components/equipo/NavegacionEquipo.astro';
+import Plantilla from '../components/equipo/Plantilla.astro';
+import CuerpoTecnico from '../components/equipo/CuerpoTecnico.astro';
+---
+
+<Layout title="Plantilla y cuerpo técnico | UD Talavera">
+
+  <main>
+
+    <CabeceraEquipo />
+
+    <NavegacionEquipo />
+
+    <div id="panel-plantilla">
+      <Plantilla />
+    </div>
+
+    <div id="panel-cuerpo-tecnico" hidden>
+      <CuerpoTecnico />
+    </div>
+
+  </main>
+
+</Layout>

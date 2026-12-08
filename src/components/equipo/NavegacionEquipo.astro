@@ -1,0 +1,86 @@
+
+---
+import plantilla from '../../data/plantilla.json';
+---
+
+<nav
+  aria-label="Navegación del equipo"
+  class="border-b border-talavera-gold/40 bg-white py-5"
+>
+  <div class="mx-auto grid max-w-7xl grid-cols-2
+              gap-3 px-4 md:px-8">
+
+    <button
+      type="button"
+      data-equipo-tab="panel-plantilla"
+      aria-controls="panel-plantilla"
+      aria-pressed="true"
+      class="cursor-pointer rounded-lg bg-talavera-blue
+             px-3 py-4 text-white transition-colors
+             hover:bg-talavera-red
+             aria-pressed:bg-talavera-red"
+    >
+      <span class="block font-display text-xl font-bold
+                   uppercase md:text-2xl">
+        Plantilla
+      </span>
+
+      <span class="text-xs text-white/80">
+        {plantilla.totalJugadores} jugadores
+      </span>
+    </button>
+
+    <button
+      type="button"
+      data-equipo-tab="panel-cuerpo-tecnico"
+      aria-controls="panel-cuerpo-tecnico"
+      aria-pressed="false"
+      class="cursor-pointer rounded-lg bg-talavera-blue
+             px-3 py-4 text-white transition-colors
+             hover:bg-talavera-red
+             aria-pressed:bg-talavera-red"
+    >
+      <span class="block font-display text-xl font-bold
+                   uppercase md:text-2xl">
+        Cuerpo técnico
+      </span>
+
+      <span class="text-xs text-white/80">
+        {plantilla.totalTecnicos + plantilla.totalDelegados}
+        integrantes
+      </span>
+    </button>
+
+  </div>
+</nav>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>(
+    '[data-equipo-tab]'
+  );
+
+  botones.forEach(boton => {
+    boton.addEventListener('click', () => {
+
+      botones.forEach(elemento => {
+        const activo = elemento === boton;
+
+        elemento.setAttribute(
+          'aria-pressed',
+          String(activo)
+        );
+
+        const idPanel = elemento.dataset.equipoTab;
+
+        if (!idPanel) return;
+
+        const panel = document.getElementById(idPanel);
+
+        if (panel) {
+          panel.hidden = !activo;
+        }
+      });
+
+    });
+  });
+</script>

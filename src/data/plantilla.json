@@ -1,0 +1,194 @@
+{
+  "temporada": "2026/2027",
+  "fuente": "FEXFUTBOL",
+  "equipo": 2175,
+  "totalJugadores": 25,
+  "totalTecnicos": 4,
+  "totalDelegados": 1,
+  "jugadores": [
+    {
+      "id": "manuel-javier-alvarez-monge",
+      "nombre": "Manuel Javier Alvarez Monge",
+      "nombreFederativo": "ALVAREZ MONGE, MANUEL JAVIER",
+      "tipo": "jugador"
+    },
+    {
+      "id": "jairo-bas-rodriguez",
+      "nombre": "Jairo Bas Rodriguez",
+      "nombreFederativo": "BAS RODRIGUEZ, JAIRO",
+      "tipo": "jugador"
+    },
+    {
+      "id": "ignacio-de-valenzuela-piriz",
+      "nombre": "Ignacio de Valenzuela Piriz",
+      "nombreFederativo": "DE VALENZUELA PIRIZ, IGNACIO",
+      "tipo": "jugador"
+    },
+    {
+      "id": "jorge-diaz-ruiz",
+      "nombre": "Jorge Diaz Ruiz",
+      "nombreFederativo": "DIAZ RUIZ, JORGE",
+      "tipo": "jugador"
+    },
+    {
+      "id": "valentin-doncel-martinez",
+      "nombre": "Valentin Doncel Martinez",
+      "nombreFederativo": "DONCEL MARTINEZ, VALENTIN",
+      "tipo": "jugador"
+    },
+    {
+      "id": "jose-maria-galindo-hinchado",
+      "nombre": "Jose Maria Galindo Hinchado",
+      "nombreFederativo": "GALINDO HINCHADO, JOSE MARIA",
+      "tipo": "jugador"
+    },
+    {
+      "id": "cristian-garranchan-gutierrez",
+      "nombre": "Cristian Garranchan Gutierrez",
+      "nombreFederativo": "GARRANCHAN GUTIERREZ, CRISTIAN",
+      "tipo": "jugador"
+    },
+    {
+      "id": "aitor-giles-jolo",
+      "nombre": "Aitor Giles Jolo",
+      "nombreFederativo": "GILES JOLO, AITOR",
+      "tipo": "jugador"
+    },
+    {
+      "id": "francisco-javier-gomez-caballero",
+      "nombre": "Francisco Javier Gomez Caballero",
+      "nombreFederativo": "GOMEZ CABALLERO, FRANCISCO JAVIER",
+      "tipo": "jugador"
+    },
+    {
+      "id": "alejandro-gonzalez-antunez",
+      "nombre": "Alejandro Gonzalez Antunez",
+      "nombreFederativo": "GONZALEZ ANTUNEZ, ALEJANDRO",
+      "tipo": "jugador"
+    },
+    {
+      "id": "adrian-gonzalez-sanabria",
+      "nombre": "Adrian Gonzalez Sanabria",
+      "nombreFederativo": "GONZALEZ SANABRIA, ADRIAN",
+      "tipo": "jugador"
+    },
+    {
+      "id": "juan-pablo-gutierrez-codosero",
+      "nombre": "Juan Pablo Gutierrez Codosero",
+      "nombreFederativo": "GUTIERREZ CODOSERO, JUAN PABLO",
+      "tipo": "jugador"
+    },
+    {
+      "id": "omar-kassama",
+      "nombre": "Omar Kassama",
+      "nombreFederativo": "KASSAMA , OMAR",
+      "tipo": "jugador"
+    },
+    {
+      "id": "juan-mata-piriz",
+      "nombre": "Juan Mata Piriz",
+      "nombreFederativo": "MATA PIRIZ, JUAN",
+      "tipo": "jugador"
+    },
+    {
+      "id": "sergio-mesa-visiga",
+      "nombre": "Sergio Mesa Visiga",
+      "nombreFederativo": "MESA VISIGA, SERGIO",
+      "tipo": "jugador"
+    },
+    {
+      "id": "david-moraga-pajuelo",
+      "nombre": "David Moraga Pajuelo",
+      "nombreFederativo": "MORAGA PAJUELO, DAVID",
+      "tipo": "jugador"
+    },
+    {
+      "id": "samuel-muacho-milheirico",
+      "nombre": "Samuel Muacho Milheirico",
+      "nombreFederativo": "MUACHO MILHEIRICO, SAMUEL",
+      "tipo": "jugador"
+    },
+    {
+      "id": "daniel-ortiz-cotrina",
+      "nombre": "Daniel Ortiz Cotrina",
+      "nombreFederativo": "ORTIZ COTRINA, DANIEL",
+      "tipo": "jugador"
+    },
+    {
+      "id": "francisco-jose-piedehierro-alberto",
+      "nombre": "Francisco Jose Piedehierro Alberto",
+      "nombreFederativo": "PIEDEHIERRO ALBERTO, FRANCISCO JOSE",
+      "tipo": "jugador"
+    },
+    {
+      "id": "antonio-jesus-ramos-pinto",
+      "nombre": "Antonio Jesus Ramos Pinto",
+      "nombreFederativo": "RAMOS PINTO, ANTONIO JESUS",
+      "tipo": "jugador"
+    },
+    {
+      "id": "jorge-rodriguez-garcia",
+      "nombre": "Jorge Rodriguez Garcia",
+      "nombreFederativo": "RODRIGUEZ GARCIA, JORGE",
+      "tipo": "jugador"
+    },
+    {
+      "id": "daniel-romero-ardila",
+      "nombre": "Daniel Romero Ardila",
+      "nombreFederativo": "ROMERO ARDILA, DANIEL",
+      "tipo": "jugador"
+    },
+    {
+      "id": "jorge-romero-ardila",
+      "nombre": "Jorge Romero Ardila",
+      "nombreFederativo": "ROMERO ARDILA, JORGE",
+      "tipo": "jugador"
+    },
+    {
+      "id": "raul-sache-bermejo",
+      "nombre": "Raul Sache Bermejo",
+      "nombreFederativo": "SACHE BERMEJO, RAUL",
+      "tipo": "jugador"
+    },
+    {
+      "id": "sergio-vivas-fuentes",
+      "nombre": "Sergio Vivas Fuentes",
+      "nombreFederativo": "VIVAS FUENTES, SERGIO",
+      "tipo": "jugador"
+    }
+  ],
+  "tecnicos": [
+    {
+      "id": "carlos-de-las-heras-martinez",
+      "nombre": "Carlos de las Heras Martinez",
+      "nombreFederativo": "DE LAS HERAS MARTINEZ, CARLOS",
+      "tipo": "tecnico"
+    },
+    {
+      "id": "florentino-m-tienza-valverde",
+      "nombre": "Florentino M Tienza Valverde",
+      "nombreFederativo": "TIENZA VALVERDE, FLORENTINO M",
+      "tipo": "tecnico"
+    },
+    {
+      "id": "alberto-sansinena-chamorro",
+      "nombre": "Alberto Sansinena Chamorro",
+      "nombreFederativo": "SANSINENA CHAMORRO, ALBERTO",
+      "tipo": "tecnico"
+    },
+    {
+      "id": "francisco-a-blanco-sanchez",
+      "nombre": "Francisco A Blanco Sanchez",
+      "nombreFederativo": "BLANCO SANCHEZ, FRANCISCO A",
+      "tipo": "tecnico"
+    }
+  ],
+  "delegados": [
+    {
+      "id": "jose-manuel-garcia-lima",
+      "nombre": "Jose Manuel García Lima",
+      "nombreFederativo": "GARCÍA LIMA, JOSE MANUEL",
+      "tipo": "delegado"
+    }
+  ]
+}

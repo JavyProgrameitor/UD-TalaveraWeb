@@ -1,0 +1,90 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props {
+    id: string;
+    nombre: string;
+    nombreDeportivo?: string | null;
+    dorsal?: number | null;
+    posicion?: string | null;
+}
+
+const { id, nombre, nombreDeportivo, dorsal, posicion } = Astro.props;
+
+const rutaFoto = `/images/equipo/jugadores/${id}.webp`;
+
+const existeFoto = existsSync(join(process.cwd(), "public", rutaFoto));
+
+const fotografia = existeFoto ? rutaFoto : "/images/equipo/jugador-default.svg";
+
+const nombreVisible = nombreDeportivo || nombre;
+---
+
+<article
+    class="group relative flex h-full flex-col overflow-hidden
+         rounded-xl bg-white shadow-md transition-all
+         duration-300 hover:-translate-y-1 hover:shadow-xl"
+>
+    <!-- Fotografía -->
+    <div class="relative aspect-[4/5] overflow-hidden bg-talavera-light">
+        <img
+            src={fotografia}
+            alt={existeFoto ? nombre : ""}
+            width="320"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            class:list={[
+                "h-full w-full transition-transform duration-500 group-hover:scale-105",
+                existeFoto
+                    ? "object-contain object-bottom pt-3"
+                    : "object-cover object-top",
+            ]}
+        />
+
+        <!-- Dorsal -->
+        {dorsal != null && (
+            <span
+                class="absolute top-3 left-3 font-display
+               text-5xl font-extrabold text-talavera-blue"
+            >
+                {dorsal}
+            </span>
+        )}
+
+        <!-- Escudo -->
+        <img
+            src="/images/EscudoUD-Talavera.png"
+            alt=""
+            width="40"
+            height="48"
+            loading="lazy"
+            class="absolute top-3 right-3 h-12 w-10 object-contain"
+        />
+    </div>
+
+    <!-- Línea dorada -->
+    <div class="h-1 bg-talavera-gold"></div>
+
+    <!-- Información del jugador -->
+    <div class="flex-1 bg-talavera-blue p-3 text-white md:p-4">
+        <span
+            class="text-xs font-semibold uppercase
+                 tracking-widest text-talavera-gold"
+        >
+            {posicion || "Primer equipo"}
+        </span>
+
+        <h3
+            class="mt-1 font-display text-2xl
+               font-bold uppercase leading-tight"
+        >
+            {nombreVisible}
+        </h3>
+
+        {nombreDeportivo && nombreDeportivo !== nombre && (
+            <p class="mt-1 text-xs text-white/70">{nombre}</p>
+        )}
+    </div>
+</article>
