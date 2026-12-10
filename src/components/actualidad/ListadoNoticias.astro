@@ -1,0 +1,63 @@
+---
+import noticias from '../../data/noticias.json';
+import NoticiaDestacada from './NoticiaDestacada.astro';
+import TarjetaNoticia from './TarjetaNoticia.astro';
+
+const noticiasOrdenadas = [...noticias].sort(
+  (a, b) => b.fecha.localeCompare(a.fecha)
+);
+
+const destacada = noticiasOrdenadas.find(
+  noticia => noticia.destacada
+) ?? noticiasOrdenadas[0];
+
+const restoNoticias = noticiasOrdenadas.filter(
+  noticia => noticia.id !== destacada?.id
+);
+---
+
+<section class="bg-talavera-light py-10 md:py-16">
+
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+    {destacada && (
+      <NoticiaDestacada noticia={destacada} />
+    )}
+
+    {restoNoticias.length > 0 && (
+      <div class="mt-14">
+
+        <span class="text-sm font-semibold uppercase
+                     tracking-widest text-talavera-red">
+          Al día con nuestro club
+        </span>
+
+        <h2 class="mt-2 font-display text-5xl
+                   font-extrabold uppercase
+                   text-talavera-blue">
+          Últimas noticias
+        </h2>
+
+        <div class="mt-4 h-1 w-20 bg-talavera-gold"></div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6
+                    sm:grid-cols-2 lg:grid-cols-3">
+
+          {restoNoticias.map(noticia => (
+            <TarjetaNoticia noticia={noticia} />
+          ))}
+
+        </div>
+
+      </div>
+    )}
+
+    {noticiasOrdenadas.length === 0 && (
+      <p class="py-12 text-center text-talavera-blue/70">
+        Próximamente publicaremos nuevas noticias.
+      </p>
+    )}
+
+  </div>
+
+</section>

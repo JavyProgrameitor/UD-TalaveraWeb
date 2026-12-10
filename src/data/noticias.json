@@ -1,0 +1,32 @@
+[
+  {
+    "id": "jornada-11-badajoz-talavera",
+    "titulo": "Próximo encuentro frente al CD Badajoz B",
+    "categoria": "Previa",
+    "fecha": "2026-12-10",
+    "imagen": "/images/actualidad/jornada-11.webp",
+    "descripcion": "La UD Talavera afronta una nueva jornada de competición en los campos Eusebio Bejarano de Badajoz.",
+    "destacada": true,
+    "enlace": null
+  },
+  {
+    "id": "mvp-jornada-10",
+    "titulo": "Jorge Romero, MVP de la jornada 10",
+    "categoria": "MVP",
+    "fecha": "2026-11-29",
+    "imagen": "/images/actualidad/mvp-jornada-10.webp",
+    "descripcion": "Jorge Romero, jugador destacado de la décima jornada de competición.",
+    "destacada": false,
+    "enlace": null
+  },
+  {
+    "id": "victoria-jornada-10",
+    "titulo": "Tres puntos más para la UD Talavera",
+    "categoria": "Resultados",
+    "fecha": "2026-11-29",
+    "imagen": "/images/actualidad/resultado-jornada-10.webp",
+    "descripcion": "La UD Talavera consigue la victoria por 2-1 frente al Villar del Rey Industrial.",
+    "destacada": false,
+    "enlace": null
+  }
+]
