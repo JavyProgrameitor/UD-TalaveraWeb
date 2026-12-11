@@ -1,0 +1,145 @@
+---
+const year = new Date().getFullYear();
+
+const enlaces = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Equipo', href: '/equipo' },
+  { nombre: 'Competición', href: '/competicion' },
+  { nombre: 'Actualidad', href: '/actualidad' },
+  { nombre: 'Club', href: '/club' },
+];
+
+const facebook = 'https://www.facebook.com/udtalavera.lareal';
+---
+
+<footer class="border-t-4 border-talavera-gold
+               bg-talavera-blue text-white">
+
+  <div class="mx-auto max-w-7xl px-6 py-12 md:px-8">
+
+    <div class="grid gap-10 sm:grid-cols-2
+                lg:grid-cols-[2fr_1fr_1fr]">
+
+      <!-- Identidad del club -->
+      <div>
+
+        <a href="/" class="flex items-center gap-4">
+
+          <img
+            src="/images/EscudoUD-Talavera.png"
+            alt="Escudo de la UD Talavera"
+            class="h-24 w-20 object-contain"
+            loading="lazy"
+          />
+
+          <div>
+            <span class="text-xs font-semibold uppercase
+                         tracking-widest text-talavera-gold">
+              Unión Deportiva
+            </span>
+
+            <p class="font-display text-4xl font-extrabold
+                      uppercase leading-none">
+              Talavera
+            </p>
+          </div>
+
+        </a>
+
+        <p class="mt-5 max-w-sm text-sm leading-relaxed
+                  text-white/70">
+          Un pueblo. Un equipo. Un sentimiento.
+        </p>
+
+        <p class="mt-3 text-sm text-white/70">
+          Talavera la Real, Badajoz.
+        </p>
+
+      </div>
+
+      <!-- Navegación -->
+      <nav aria-label="Navegación del pie de página">
+
+        <h2 class="mb-5 font-display text-2xl font-bold
+                   uppercase text-talavera-gold">
+          Navegación
+        </h2>
+
+        <ul class="space-y-3 text-sm text-white/75">
+
+          {enlaces.map(enlace => (
+            <li>
+              <a
+                href={enlace.href}
+                class="transition-colors
+                       hover:text-talavera-gold"
+              >
+                {enlace.nombre}
+              </a>
+            </li>
+          ))}
+
+        </ul>
+
+      </nav>
+
+      <!-- Redes sociales y contacto -->
+      <div>
+
+        <h2 class="mb-5 font-display text-2xl font-bold
+                   uppercase text-talavera-gold">
+          Síguenos
+        </h2>
+
+        <a
+          href={facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 text-sm
+                 text-white/75 transition-colors
+                 hover:text-talavera-gold"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="h-6 w-6"
+            aria-hidden="true"
+          >
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+          </svg>
+
+          Facebook oficial
+
+        </a>
+
+        <h2 class="mb-3 mt-7 font-display text-2xl
+                   font-bold uppercase text-talavera-gold">
+          Contacto
+        </h2>
+
+        <a
+          href="mailto:udtalaveralareal1@gmail.com"
+          class="break-all text-sm text-white/75
+                 transition-colors hover:text-talavera-gold"
+        >
+          udtalaveralareal1@gmail.com
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="mt-10 border-t border-white/15 pt-6">
+
+      <p class="text-center text-xs text-white/60">
+        © {year} Unión Deportiva Talavera.
+        Todos los derechos reservados.
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>

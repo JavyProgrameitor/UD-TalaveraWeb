@@ -1,0 +1,200 @@
+---
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const directorio = join(
+  process.cwd(),
+  'public/images/club'
+);
+
+const fotografias = readdirSync(directorio)
+  .filter(nombre => /^fotoClub\d+\.webp$/.test(nombre))
+  .filter(nombre => nombre !== 'fotoClub0.webp')
+  .sort((a, b) => a.localeCompare(b, 'es', {
+    numeric: true
+  }))
+  .map(nombre => `/images/club/${nombre}`);
+---
+
+<section class="bg-talavera-light py-12 md:py-20">
+
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+    <div class="mb-10">
+
+      <span class="text-sm font-bold uppercase
+                   tracking-widest text-talavera-red">
+        Recuerdos inolvidables
+      </span>
+
+      <h2 class="mt-3 font-display text-4xl font-extrabold
+                 uppercase text-talavera-blue md:text-6xl">
+        Nuestra historia en imágenes
+      </h2>
+
+      <div class="mt-4 h-1 w-20 bg-talavera-gold"></div>
+
+      <p class="mt-5 text-sm text-talavera-blue/75 md:text-base">
+        Un recorrido por los recuerdos y las generaciones
+        que forman parte de nuestra historia.
+      </p>
+
+    </div>
+
+    <div class="grid grid-cols-2 gap-3
+                sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+
+      {fotografias.map((foto, index) => (
+        <button
+          type="button"
+          data-foto={foto}
+          data-indice={index}
+          aria-label={`Ampliar fotografía histórica ${index + 1}`}
+          class="group relative cursor-pointer overflow-hidden
+                 rounded-lg bg-talavera-blue shadow-md"
+        >
+          <img
+            src={foto}
+            alt={`Fotografía histórica ${index + 1} del club`}
+            loading="lazy"
+            decoding="async"
+            class="aspect-4/3 w-full object-cover
+                   transition-transform duration-500
+                   group-hover:scale-105"
+          />
+
+          <div class="absolute inset-0 flex items-center
+                      justify-center bg-black/0 transition-colors
+                      group-hover:bg-black/25">
+
+            <span class="text-4xl text-white opacity-0
+                         transition-opacity group-hover:opacity-100">
+              +
+            </span>
+
+          </div>
+        </button>
+      ))}
+
+    </div>
+
+  </div>
+
+</section>
+
+<dialog
+  id="visor-historico"
+  aria-label="Visor de fotografías históricas"
+  class="fixed inset-0 m-auto max-h-none max-w-none
+         h-dvh w-screen bg-black/95 p-0 text-white"
+>
+  <div class="relative flex h-full w-full
+              items-center justify-center p-12 md:p-20">
+
+    <button
+      id="cerrar-visor"
+      type="button"
+      aria-label="Cerrar fotografía"
+      class="absolute right-5 top-5 cursor-pointer text-4xl"
+    >
+      ×
+    </button>
+
+    <button
+      id="foto-anterior"
+      type="button"
+      aria-label="Fotografía anterior"
+      class="absolute left-3 cursor-pointer text-5xl md:left-8"
+    >
+      ‹
+    </button>
+
+    <img
+      id="foto-ampliada"
+      alt="Fotografía histórica ampliada"
+      class="max-h-full max-w-full object-contain"
+    />
+
+    <button
+      id="foto-siguiente"
+      type="button"
+      aria-label="Fotografía siguiente"
+      class="absolute right-3 cursor-pointer text-5xl md:right-8"
+    >
+      ›
+    </button>
+
+    <span
+      id="contador-fotos"
+      aria-live="polite"
+      class="absolute bottom-5 text-sm text-white/75"
+    ></span>
+
+  </div>
+</dialog>
+
+<script>
+  const botones = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-foto]')
+  );
+
+  const visor = document.querySelector<HTMLDialogElement>(
+    '#visor-historico'
+  );
+
+  const imagen = document.querySelector<HTMLImageElement>(
+    '#foto-ampliada'
+  );
+
+  const contador = document.querySelector('#contador-fotos');
+
+  let indiceActual = 0;
+
+  function mostrarFoto(indice: number) {
+    if (!botones.length || !imagen || !contador) return;
+
+    indiceActual =
+      (indice + botones.length) % botones.length;
+
+    imagen.src = botones[indiceActual].dataset.foto ?? '';
+
+    contador.textContent =
+      `${indiceActual + 1} / ${botones.length}`;
+  }
+
+  botones.forEach((boton, indice) => {
+    boton.addEventListener('click', () => {
+      mostrarFoto(indice);
+      visor?.showModal();
+    });
+  });
+
+  document.querySelector('#cerrar-visor')
+    ?.addEventListener('click', () => visor?.close());
+
+  document.querySelector('#foto-anterior')
+    ?.addEventListener('click', () => {
+      mostrarFoto(indiceActual - 1);
+    });
+
+  document.querySelector('#foto-siguiente')
+    ?.addEventListener('click', () => {
+      mostrarFoto(indiceActual + 1);
+    });
+
+  document.addEventListener('keydown', (evento) => {
+    if (!visor?.open) return;
+
+    if (evento.key === 'ArrowLeft') {
+      mostrarFoto(indiceActual - 1);
+    }
+
+    if (evento.key === 'ArrowRight') {
+      mostrarFoto(indiceActual + 1);
+    }
+  });
+
+  visor?.addEventListener('close', () => {
+    botones[indiceActual]?.focus();
+  });
+</script>
