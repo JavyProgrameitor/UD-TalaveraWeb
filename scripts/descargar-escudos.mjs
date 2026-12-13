@@ -147,7 +147,7 @@ async function main() {
 
     // Conservar nuestro escudo original
     if (equipo.esTalavera) {
-      equipo.escudo = '/images/EscudoUD-Talavera.png';
+      equipo.escudo = '/images/EscudoUD-Talavera.webp';
 
       console.log(
         'Conservando escudo original del Talavera'

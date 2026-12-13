@@ -27,7 +27,7 @@
             "id": 2175,
             "nombre": "U.D. TALAVERA \"A\"",
             "goles": 3,
-            "escudo": "/images/EscudoUD-Talavera.png"
+            "escudo": "/images/EscudoUD-Talavera.webp"
           },
           "esLocal": false,
           "tieneResultado": true,
@@ -44,7 +44,7 @@
             "id": 2175,
             "nombre": "U.D. TALAVERA \"A\"",
             "goles": 0,
-            "escudo": "/images/EscudoUD-Talavera.png"
+            "escudo": "/images/EscudoUD-Talavera.webp"
           },
           "visitante": {
             "id": 2054219,

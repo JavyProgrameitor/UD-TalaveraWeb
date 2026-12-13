@@ -902,7 +902,7 @@ async function extraerEquipos(clasificacion, html = null) {
     escudoOrigen: escudos.get(e.id) ?? null,
 
     escudo: e.esTalavera
-      ? '/images/EscudoUD-Talavera.png'
+      ? '/images/EscudoUD-Talavera.webp'
       : `/images/equipos/${e.id}.webp`,
   }));
 
