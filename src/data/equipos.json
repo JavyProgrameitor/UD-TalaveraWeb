@@ -4,20 +4,6 @@
   "totalEquipos": 14,
   "equipos": [
     {
-      "id": 2175,
-      "nombre": "U.D. TALAVERA \"A\"",
-      "esTalavera": true,
-      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000180617_00100_0000110459_Unknown_6.jpg",
-      "escudo": "/images/EscudoUD-Talavera.webp"
-    },
-    {
-      "id": 2463,
-      "nombre": "C.P. SANVICENTEÑO \"A\"",
-      "esTalavera": false,
-      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000315_untitled.jpg",
-      "escudo": "/images/equipos/2463.webp"
-    },
-    {
       "id": 2057796,
       "nombre": "C.D. BADAJOZ \"B\"",
       "esTalavera": false,
@@ -30,6 +16,20 @@
       "esTalavera": false,
       "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000192071_escudo.jpg",
       "escudo": "/images/equipos/3903439.webp"
+    },
+    {
+      "id": 2175,
+      "nombre": "U.D. TALAVERA \"A\"",
+      "esTalavera": true,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000180617_00100_0000110459_Unknown_6.jpg",
+      "escudo": "/images/EscudoUD-Talavera.webp"
+    },
+    {
+      "id": 2463,
+      "nombre": "C.P. SANVICENTEÑO \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000315_untitled.jpg",
+      "escudo": "/images/equipos/2463.webp"
     },
     {
       "id": 2173,
@@ -46,18 +46,18 @@
       "escudo": "/images/equipos/2110.webp"
     },
     {
-      "id": 2259605,
-      "nombre": "A.F. HERNANDO DE SOTO \"A\"",
-      "esTalavera": false,
-      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000010832_hernandodesoto.png",
-      "escudo": "/images/equipos/2259605.webp"
-    },
-    {
       "id": 2118900,
       "nombre": "A.D. LOBON",
       "esTalavera": false,
       "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Equipos/00100_0000005667_escudoADLOBONpeque.jpg",
       "escudo": "/images/equipos/2118900.webp"
+    },
+    {
+      "id": 2259605,
+      "nombre": "A.F. HERNANDO DE SOTO \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000010832_hernandodesoto.png",
+      "escudo": "/images/equipos/2259605.webp"
     },
     {
       "id": 4721650,
@@ -67,18 +67,18 @@
       "escudo": "/images/equipos/4721650.webp"
     },
     {
-      "id": 2051,
-      "nombre": "C.P. ALBURQUERQUE \"A\"",
-      "esTalavera": false,
-      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000069608_Escudo_pequeno.jpg",
-      "escudo": "/images/equipos/2051.webp"
-    },
-    {
       "id": 2209,
       "nombre": "C.F. SAN JORGE \"A\"",
       "esTalavera": false,
       "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000032420_cf_san_jorge.jpg",
       "escudo": "/images/equipos/2209.webp"
+    },
+    {
+      "id": 2051,
+      "nombre": "C.P. ALBURQUERQUE \"A\"",
+      "esTalavera": false,
+      "escudoOrigen": "https://fex.filesnovanet.es/pnfg/pimg/Clubes/00100_0000069608_Escudo_pequeno.jpg",
+      "escudo": "/images/equipos/2051.webp"
     },
     {
       "id": 2432,
