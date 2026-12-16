@@ -1,0 +1,86 @@
+
+---
+import noticias from '../data/noticias.json';
+
+const agenda = noticias.find(
+  noticia => noticia.id === 'agenda-futbol-18-20-diciembre'
+);
+
+const vigente = new Date() < new Date('2026-12-21T00:00:00+01:00');
+---
+
+{agenda && vigente && (
+  <section class="bg-white py-10 md:py-16">
+
+    <div class="mx-auto grid max-w-6xl items-center
+                gap-8 px-6 md:grid-cols-2 md:gap-14">
+
+      <!-- Cartel de la agenda -->
+      <a
+        href={agenda.imagen}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group block overflow-hidden rounded-xl
+               border-b-4 border-talavera-gold shadow-xl"
+        aria-label="Ampliar cartel de la agenda deportiva"
+      >
+        <img
+          src={agenda.imagen}
+          alt="Horarios del fútbol base del 18 al 20 de diciembre"
+          loading="lazy"
+          decoding="async"
+          width="1080"
+          height="1080"
+          class="h-auto w-full object-contain
+                 transition-transform duration-500
+                 group-hover:scale-[1.02]"
+        />
+      </a>
+
+      <!-- Información -->
+      <div>
+
+        <span class="text-sm font-bold uppercase
+                     tracking-widest text-talavera-red">
+          Nuestra cantera
+        </span>
+
+        <h2 class="mt-3 font-display text-5xl font-extrabold
+                   uppercase leading-none text-talavera-blue
+                   md:text-6xl">
+          Un fin de semana lleno de fútbol
+        </h2>
+
+        <div class="mt-5 h-1 w-20 bg-talavera-gold"></div>
+
+        <p class="mt-6 text-lg font-semibold text-talavera-blue">
+          Del 18 al 20 de diciembre
+        </p>
+
+        <p class="mt-4 leading-relaxed text-talavera-blue/75">
+          Disfruta de los encuentros de nuestras categorías
+          inferiores y del equipo femenino. Siete partidos
+          para disfrutar del fútbol y animar a nuestros equipos.
+        </p>
+
+        <p class="mt-5 font-display text-2xl font-bold
+                  uppercase text-talavera-red">
+          ¡El futuro del Talavera empieza aquí!
+        </p>
+
+        <a
+          href="/actualidad"
+          class="mt-7 inline-flex rounded-md bg-talavera-red
+                 px-7 py-3.5 text-sm font-bold uppercase
+                 text-white transition-colors
+                 hover:bg-talavera-blue"
+        >
+          Ver actualidad →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+)}
